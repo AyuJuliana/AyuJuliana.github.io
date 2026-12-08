@@ -55,6 +55,8 @@
         { key: 'images', label: 'Galeri foto proyek', type: 'gallery', hint: 'Bisa pilih banyak foto sekaligus (screenshot aplikasi, dokumentasi, dll.). Tampil sebagai slider di detail proyek. Foto besar otomatis dikompres.' },
         { key: 'description', label: 'Ringkasan singkat', type: 'i18n-textarea', placeholder: '1–3 kalimat: aplikasi/proyek ini apa.', hint: 'Tampil sebagai pembuka di halaman detail proyek.' },
         { key: 'background', label: 'Latar belakang', type: 'i18n-textarea', placeholder: 'Kenapa proyek ini dibuat? Masalah apa yang ingin diselesaikan?', hint: 'Halaman detail proyek. Pisahkan paragraf dengan baris baru.' },
+        { key: 'process', label: 'Proses berpikir', type: 'i18n-textarea', placeholder: 'Mulai dari masalahnya: …\nMemilih model: … karena …\n…', hint: 'Satu langkah per baris, tampil bernomor. Tulis "Judul singkat: isi" agar judulnya tebal.' },
+        { key: 'model', label: 'Tentang modelnya', type: 'i18n-textarea', placeholder: 'Model ini bekerja dengan …', hint: 'Penjelasan cara kerja model/metode. Kosongkan untuk proyek non-ML. Pisahkan paragraf dengan baris baru.' },
         { key: 'product', label: 'Produknya (fitur / isi produk)', type: 'i18n-textarea', placeholder: 'Kontrol musik dengan gestur tangan\nOnboarding interaktif\n…', hint: 'Satu poin per baris. Apa yang bisa dilakukan produk ini.' },
         { key: 'contribution', label: 'Yang saya kerjakan & kontribusi', type: 'i18n-textarea', placeholder: 'Merancang alur pengenalan gestur\nMelatih model Create ML\n…', hint: 'Satu poin per baris.' },
         { key: 'impact', label: 'Dampak / hasil', type: 'i18n-textarea', placeholder: 'Masuk Top 50 dari 600+ tim\nAkurasi model 92%\n…', hint: 'Satu poin per baris. Angka konkret paling kuat.' },

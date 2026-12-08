@@ -122,6 +122,7 @@
     const summary = tr(pr.description), background = tr(pr.background);
     const contribution = lines(tr(pr.contribution)), impact = lines(tr(pr.impact));
     const product = lines(tr(pr.product)), learned = lines(tr(pr.learned));
+    const process = lines(tr(pr.process)), model = tr(pr.model);
     const photos = [...new Set([pr.image, ...(pr.images || [])].filter(Boolean))];
     const pos = Math.max(idx, 0);
 
@@ -144,8 +145,15 @@
     const prose = text => lines(text).map(l => `<p>${rich(l)}</p>`).join('');
     const list = items => `<ul class="pj__list">${items.map(l => `<li>${rich(l)}</li>`).join('')}</ul>`;
     const section = (title, body) => `<section class="pj__sec"><h2>${esc(title)}</h2>${body}</section>`;
+    // Langkah berpikir bernomor; "Judul singkat: isi" → judul ditebalkan
+    const steps = items => `<ol class="pj__steps">${items.map(l => {
+      const m = l.match(/^([^:]{2,48}):\s+(.+)$/);
+      return `<li>${m ? `<strong>${rich(m[1])}</strong>${rich(m[2].charAt(0).toUpperCase() + m[2].slice(1))}` : rich(l)}</li>`;
+    }).join('')}</ol>`;
     const story = [
       background && section(ui('story_background'), prose(background)),
+      process.length && section(ui('story_process') || 'Thinking process', steps(process)),
+      model && section(ui('story_model') || 'How the model works', prose(model)),
       product.length && section(ui('story_product'), list(product)),
       contribution.length && section(ui('story_contribution'), list(contribution)),
       impact.length && section(ui('story_impact'), list(impact)),

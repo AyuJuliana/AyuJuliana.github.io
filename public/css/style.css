@@ -824,6 +824,14 @@ body.is-loaded .fade-up { opacity: 1; transform: none; }
 .pj__sec p:last-child { margin-bottom: 0; }
 .pj__list { margin: 0; padding-left: 1.1em; display: flex; flex-direction: column; gap: 8px; color: var(--pj-text); line-height: 1.6; }
 .pj__list li::marker { color: var(--muted); }
+.pj__steps { margin: 0; padding: 0; list-style: none; counter-reset: step; display: flex; flex-direction: column; gap: 14px; color: var(--pj-text); line-height: 1.6; }
+.pj__steps li { counter-increment: step; position: relative; padding-left: 2.4em; }
+.pj__steps li::before {
+  content: counter(step, decimal-leading-zero); position: absolute; left: 0; top: .1em;
+  font-size: .78rem; font-weight: 600; letter-spacing: .04em; color: var(--green);
+}
+.pj__steps strong { display: block; color: var(--ink); font-weight: 600; }
+.pj__steps strong::first-letter { text-transform: uppercase; }
 
 .pj > .pj__gallery { max-width: var(--pj-wide); margin-top: clamp(56px, 7vw, 96px); }
 .pj__gallery h2, .pj__more h2 { margin-bottom: 18px; }
