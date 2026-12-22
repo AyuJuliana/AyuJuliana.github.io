@@ -604,7 +604,7 @@
       return `
       <div class="skill-group reveal${allOther ? ' is-other' : ''}">
         <h3>${esc(g)}</h3>
-        <div class="chips">${items.map(s => `<span class="chip${role && !fits(s) ? ' chip--dim' : ''}">${s.icon ? `<img class="chip__ico" src="https://cdn.simpleicons.org/${esc(s.icon)}/1d1d1f" alt="" loading="lazy" onerror="this.remove()">` : ''}${esc(s.name)}</span>`).join('')}</div>
+        <div class="chips">${items.map(s => `<span class="chip${role && !fits(s) ? ' chip--dim' : ''}">${s.icon ? `<img class="chip__ico" src="https://cdn.simpleicons.org/${esc(s.icon)}/f5f1fc" alt="" loading="lazy" onerror="this.remove()">` : ''}${esc(s.name)}</span>`).join('')}</div>
       </div>`;
     }).join('');
     if (!all.length) $('#skills').hidden = true;

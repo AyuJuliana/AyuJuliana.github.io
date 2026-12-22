@@ -227,6 +227,7 @@
     b.querySelector('.lb__img').alt = shots[shotAt].alt;
     b.querySelector('.lb__count').textContent = `${shotAt + 1} / ${shots.length}`;
     b.classList.toggle('is-single', shots.length < 2);
+    b.classList.toggle('lb--phone', Boolean($('.pj__shotp')));   // screenshot iPhone: sudut layarnya dibulatkan
   }
   const step = d => show(shotAt + d);
   function close() { box_.hidden = true; document.body.style.overflow = ''; }

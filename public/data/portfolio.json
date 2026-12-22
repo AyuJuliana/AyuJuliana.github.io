@@ -13,10 +13,10 @@
     ],
     "defaultLang": "en",
     "theme": {
-      "purple": "#6e3ff3",
-      "purpleDeep": "#5a2bd8",
-      "green": "#34c759",
-      "bg": "#ffffff"
+      "purple": "#8b5cf6",
+      "purpleDeep": "#5b21b6",
+      "green": "#b4f461",
+      "bg": "#0c0812"
     },
     "sections": {
       "marquee": false,
