@@ -1,20 +1,11 @@
 /* =========================================================
-   Mockup preview — mengubah screenshot proyek menjadi preview
-   yang "diedit": latar gradien + glow, bingkai perangkat
-   (browser / iPad / iPhone), dan chip angka dampak.
-   Proyek tanpa foto mendapat preview UI buatan sesuai kategorinya.
-   Dipakai di beranda (kartu proyek & pengalaman) dan halaman proyek.
+   Preview proyek — screenshot dalam bingkai perangkat
+   (browser / iPad / iPhone / Android) di atas latar polos.
+   Proyek tanpa foto mendapat preview sederhana sesuai kategorinya.
+   Dipakai di beranda dan halaman proyek.
    ========================================================= */
 (() => {
   const esc = (s = '') => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const PALETTES = [
-    ['#5b21b6', '#8b5cf6', '#b4f461'],
-    ['#14532d', '#3ddc84', '#8b5cf6'],
-    ['#2e1065', '#7c3aed', '#3ddc84'],
-    ['#1a2e05', '#84cc16', '#c9b8ff'],
-    ['#3b0764', '#a855f7', '#b4f461']
-  ];
-
   // kategori (teks Inggris) → jenis preview
   const kindOf = pr => {
     const c = String(pr.category?.en || pr.category || '').toLowerCase();
@@ -36,8 +27,8 @@
   // Semua foto tampil di kartu: 1–3 foto pakai tata letak khusus, lebih dari itu dikipas (HP) / dijadikan kisi (web)
   const POS3 = n => n === 1 ? ['mf--a-solo'] : n === 2 ? ['mf--a-left mf--a-pair', 'mf--a-right mf--a-pair'] : ['mf--a-center', 'mf--a-left', 'mf--a-right'];
   const fan = (n, k) => {
-    const w = n > 4 ? 21 : 24, step = (84 - w) / (n - 1), mid = (n - 1) / 2, d = Math.abs(k - mid);
-    return `width:${w}%;left:${(8 + k * step).toFixed(1)}%;top:${(11 + d * 3).toFixed(1)}%;rotate:${((k - mid) * 5).toFixed(1)}deg;z-index:${20 - Math.round(d * 2)}`;
+    const w = n > 4 ? 15 : 19, step = (84 - w) / (n - 1), mid = (n - 1) / 2, d = Math.abs(k - mid);
+    return `width:${w}%;left:${(8 + k * step).toFixed(1)}%;top:${(12 + d * 3).toFixed(1)}%;z-index:${20 - Math.round(d * 2)}`;
   };
   const tiles = (frame, photos) =>
     `<div class="mock__tiles mock__tiles--${photos.length > 4 ? 3 : 2}">${photos.map(src => frame(img(src), 'mf--tile')).join('')}</div>`;
@@ -61,7 +52,6 @@
     dash: () => `<div class="sk sk--dash">
         <span class="sk__kpis"><i></i><i></i><i></i></span>
         <span class="sk__bars">${bars.map(h => `<i style="height:${h}%"></i>`).join('')}</span>
-        <svg class="sk__spark" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points="0,24 14,18 28,21 42,12 56,15 70,7 84,10 100,3"/></svg>
       </div>`,
     chat: pr => `<div class="sk sk--chat">
         <span class="sk__msg sk__msg--me">${esc(pr.title)}?</span>
@@ -77,11 +67,10 @@
   };
 
   /**
-   * mockup(project, index, { metric }) → HTML string
+   * mockup(project) → HTML string
    * images: daftar path foto yang sudah lengkap (images/projects/...)
    */
-  window.mockup = (pr, i = 0, opts = {}) => {
-    const [c1, c2, c3] = PALETTES[i % PALETTES.length];
+  window.mockup = pr => {
     const kind = kindOf(pr);
     const photos = [...new Set([pr.image, ...(pr.images || [])].filter(Boolean))];
     let stage;
@@ -107,54 +96,7 @@
     } else {
       stage = browser(sk[kind](pr), 'mf--solo');
     }
-    const metric = String(opts.metric || '').replace(/\*/g, '').trim();
-    const chip = metric ? `<span class="mock__chip"><i></i>${esc(metric.length > 38 ? metric.slice(0, 36).trim() + '…' : metric)}</span>` : '';
-    return `<div class="mock mock--${kind}${photos.length ? ' has-photo' : ''}" style="--c1:${c1};--c2:${c2};--c3:${c3}">
-      <span class="mock__glow"></span><span class="mock__grid"></span>
-      <div class="mock__stage">${stage}</div>${chip}
-    </div>`;
+    return `<span class="mock mock--${kind}">${stage}</span>`;
   };
 
-  // Foto kecil di logo navigasi (+ favicon) — dipakai beranda & halaman proyek.
-  // src = ikon berkedip di kiri, buddy = foto di samping nama yang bisa ditarik kiri-kanan.
-  window.navIcon = () => {};   // favicon kini file tetap: images/favicon.png
-
-  window.swingify = el => swing(el);
-
-  // Tarik ke kanan/kiri → memantul balik seperti pegas (fisika sederhana)
-  function swing(el) {
-    let x = 0, v = 0, drag = false, off = 0, last = 0, moved = false, raf = 0;
-    // menggantung di tali: berayun (rotasi) mengelilingi titik gantung, searah dengan kursor
-    const apply = () => {
-      const str = parseFloat(getComputedStyle(el).getPropertyValue('--str')) || 0;
-      const L = Math.max(60, str + el.offsetHeight / 2);
-      const a = -Math.asin(Math.max(-0.95, Math.min(0.95, x / L))) * 180 / Math.PI;
-      el.style.transform = str ? `rotate(${a.toFixed(2)}deg)` : `translateX(${x.toFixed(2)}px)`;
-    };
-    const loop = () => {
-      if (!drag) {
-        v = (v - 0.14 * x) * 0.9; x += v;
-        if (Math.abs(x) < 0.05 && Math.abs(v) < 0.05) { x = v = 0; apply(); raf = 0; return; }
-      }
-      apply();
-      raf = requestAnimationFrame(loop);
-    };
-    const run = () => { if (!raf) raf = requestAnimationFrame(loop); };
-    el.addEventListener('pointerdown', e => {
-      drag = true; moved = false; off = e.clientX - x; last = x;
-      el.setPointerCapture(e.pointerId); el.classList.add('is-drag'); run(); e.preventDefault();
-    });
-    el.addEventListener('pointermove', e => {
-      if (!drag) return;
-      const dx = e.clientX - off;
-      if (Math.abs(dx) > 3) moved = true;
-      x = 80 * Math.tanh(dx / 80);   // makin jauh makin berat
-      v = x - last; last = x;
-    });
-    const up = () => { if (!drag) return; drag = false; el.classList.remove('is-drag'); if (!moved) v = 12; run(); };
-    el.addEventListener('pointerup', up);
-    el.addEventListener('pointercancel', up);
-    el.addEventListener('pointerenter', () => { if (!drag && !raf) { v = 5; run(); } });
-    el.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); });
-  }
 })();

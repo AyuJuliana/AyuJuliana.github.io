@@ -94,7 +94,7 @@
           "bullets": [
             "Trained a 23-class soil-microorganism object detector with RF-DETR, using transfer learning from COCO-pretrained weights, reaching 94.2% mAP@50. It detects protists, nematodes and rotifers live on an iPhone mounted on a microscope, cutting soil-life testing from weeks in a lab to minutes in the field.",
             "Built and balanced the training dataset (1,900+ train / 235 val / 226 test images). I generated 2,300+ synthetic images for under-represented classes such as Amoeba, Euglena, Ceratium and Frontonia, and added null images to cut false positives, which had fired on 7 of 15 empty microscope images.",
-            "Designed the Supabase (PostgreSQL) schema and views that aggregate per-sample microorganism counts across farms, plots and samples for the farm-manager dashboard [TestFlight](https://testflight.apple.com/join/GFhrDbtZ)."
+            "Designed the Supabase (PostgreSQL) schema and views that aggregate per-sample microorganism counts across farms, plots and samples for the farm-manager dashboard [App Store](https://apps.apple.com/app/id6835479057)."
           ]
         },
         {

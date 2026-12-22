@@ -13,13 +13,13 @@
     ],
     "defaultLang": "en",
     "theme": {
-      "purple": "#8b5cf6",
-      "purpleDeep": "#5b21b6",
-      "green": "#b4f461",
-      "bg": "#0c0812"
+      "purple": "#6e3ff3",
+      "purpleDeep": "#5a2bd8",
+      "green": "#34c759",
+      "bg": "#ffffff"
     },
     "sections": {
-      "marquee": true,
+      "marquee": false,
       "about": true,
       "work": true,
       "experience": true,
@@ -305,15 +305,15 @@
       "year": "2026",
       "org": "Apple Developer Academy",
       "description": {
-        "id": "Aplikasi iOS yang mendeteksi mikroorganisme tanah secara langsung lewat iPhone yang dipasang di mikroskop. Model RF-DETR 23 kelas mencapai *94.2% mAP@50*, sehingga uji kehidupan tanah bisa dilakukan di lapangan dalam hitungan menit.",
-        "en": "An iOS app that detects soil microorganisms live through an iPhone mounted on a microscope. A 23-class RF-DETR model reaches *94.2% mAP@50*, so soil-life testing can be done in the field in minutes."
+        "id": "Aplikasi iOS yang mendeteksi mikroorganisme tanah secara langsung lewat iPhone yang dipasang di mikroskop. Model RF-DETR 23 kelas mencapai *94.2% mAP@50*, sehingga uji kehidupan tanah bisa dilakukan di lapangan dalam hitungan menit. *Sudah tersedia di App Store.*",
+        "en": "An iOS app that detects soil microorganisms live through an iPhone mounted on a microscope. A 23-class RF-DETR model reaches *94.2% mAP@50*, so soil-life testing can be done in the field in minutes. *Available on the App Store.*"
       },
       "team": {
         "id": "Tim lintas fungsi, Apple Developer Academy",
         "en": "Cross-functional team, Apple Developer Academy"
       },
       "image": "",
-      "url": "https://testflight.apple.com/join/GFhrDbtZ",
+      "url": "https://apps.apple.com/app/id6835479057",
       "repo": "",
       "tags": [
         "Swift",
@@ -336,8 +336,8 @@
         "en": "Trained a 23-class object detector with RF-DETR, using transfer learning from COCO-pretrained weights\nBuilt and balanced the dataset (1,900+ train / 235 val / 226 test images)\nGenerated 2,300+ synthetic images for under-represented classes such as Amoeba, Euglena, Ceratium and Frontonia\nAdded null images to cut false positives on empty microscope images\nDesigned the Supabase (PostgreSQL) schema and views that aggregate per-sample microorganism counts for the farm-manager dashboard"
       },
       "impact": {
-        "id": "*94.2% mAP@50* pada 23 kelas mikroorganisme\nUji kehidupan tanah dari berminggu-minggu di lab menjadi hitungan menit di lapangan\nFalse positive berkurang: sebelumnya muncul di 7 dari 15 gambar mikroskop kosong",
-        "en": "*94.2% mAP@50* across 23 microorganism classes\nSoil-life testing cut from weeks in a lab to minutes in the field\nFewer false positives, which had fired on 7 of 15 empty microscope images"
+        "id": "*94.2% mAP@50* pada 23 kelas mikroorganisme\nUji kehidupan tanah dari berminggu-minggu di lab menjadi hitungan menit di lapangan\nFalse positive berkurang: sebelumnya muncul di 7 dari 15 gambar mikroskop kosong\nDirilis di *App Store*",
+        "en": "*94.2% mAP@50* across 23 microorganism classes\nSoil-life testing cut from weeks in a lab to minutes in the field\nFewer false positives, which had fired on 7 of 15 empty microscope images\nReleased on the *App Store*"
       },
       "images": [
         "1.jpg",
@@ -360,7 +360,10 @@
       "model": {
         "id": "RF-DETR adalah model object detection berbasis transformer (keluarga DETR, DEtection TRansformer). Berbeda dari detektor klasik seperti YOLO yang menebak banyak kotak lalu menyaringnya dengan NMS, DETR memprediksi sekumpulan objek secara langsung: setiap \"query\" di decoder belajar menemukan satu objek, lalu dicocokkan dengan label asli memakai Hungarian matching.\nBackbone-nya (DINOv2) sudah belajar mengenali pola visual dari jutaan gambar, sehingga dengan transfer learning dari bobot pralatih COCO, model cukup diajari 23 kelas mikroorganisme tanah tanpa harus belajar dari nol.\nKeluaran model berupa kotak, kelas, dan skor keyakinan untuk setiap organisme. Metriknya mAP@50: rata-rata presisi semua kelas ketika kotak prediksi dianggap benar jika tumpang tindih minimal 50% dengan kotak asli. Terraloka mencapai 94.2%.",
         "en": "RF-DETR is a transformer-based object detector (from the DETR, DEtection TRansformer, family). Unlike classic detectors such as YOLO, which guess many boxes and then filter them with NMS, DETR predicts a set of objects directly: each decoder \"query\" learns to find one object, and predictions are paired with the ground truth using Hungarian matching.\nIts backbone (DINOv2) has already learned visual patterns from millions of images, so with transfer learning from COCO-pretrained weights the model only had to learn the 23 soil-organism classes instead of starting from zero.\nThe model outputs a box, a class and a confidence score for every organism. The metric is mAP@50: average precision across all classes, where a predicted box counts as correct if it overlaps the true box by at least 50%. Terraloka reaches 94.2%."
-      }
+      },
+      "links": [
+        "https://testflight.apple.com/join/GFhrDbtZ"
+      ]
     },
     {
       "id": "p-kilau",
@@ -425,7 +428,7 @@
       "id": "p-gestify",
       "title": "Gestify",
       "category": {
-        "id": "Aplikasi iOS",
+        "id": "iOS App",
         "en": "iOS App"
       },
       "year": "2026",
@@ -1020,7 +1023,7 @@
       "id": "p-althead",
       "title": "AltHead Checker",
       "category": {
-        "id": "Aplikasi Web",
+        "id": "Web App",
         "en": "Web App"
       },
       "year": "",
@@ -1142,7 +1145,7 @@
       "id": "p-laravel",
       "title": "Letter Reporting Validation System",
       "category": {
-        "id": "Aplikasi Web",
+        "id": "Web App",
         "en": "Web App"
       },
       "year": "",

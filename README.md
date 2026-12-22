@@ -2,8 +2,15 @@
 
 Situs portofolio pribadi + CV, dipublikasikan dengan **GitHub Pages**.
 
-- Situs: https://ayujuliana.github.io/ayujuliana.site/
-- CV: https://ayujuliana.github.io/ayujuliana.site/public/cv.html
+- Situs: https://ayujuliana.github.io/
+- CV: https://ayujuliana.github.io/cv.html
+
+Alamat pendek itu butuh dua pengaturan di GitHub (cukup sekali):
+
+1. **Settings → General → Repository name**: `AyuJuliana.github.io`
+2. **Settings → Pages → Build and deployment → Source**: **GitHub Actions**
+
+Link lama (`…/ayujuliana.site/public/…`) otomatis diteruskan ke alamat baru oleh `public/404.html`.
 
 Situs ini **statis**: tidak ada server, database, atau panel admin. Semua isi diambil dari dua file data (JSON) dan folder foto. Untuk mengubah isi, edit file-nya lalu push ke GitHub. Situs terbarui sendiri dalam 1–2 menit.
 
@@ -17,6 +24,7 @@ portfolio/
 │   ├── index.html             Halaman utama (beranda)
 │   ├── project.html           Halaman detail proyek (?id=p-kilau, dst.)
 │   ├── cv.html                Halaman CV (bisa dicetak / disimpan PDF)
+│   ├── 404.html               Halaman tidak ditemukan + penerus link lama
 │   │
 │   ├── data/
 │   │   ├── portfolio.json     ★ Isi website: profil, proyek, pengalaman,
@@ -32,7 +40,7 @@ portfolio/
 │   │       ├── sahabat/       1.jpg
 │   │       ├── althead/       1.jpg
 │   │       ├── timedoor-qa/   1.jpg, 2.jpg
-│   │       ├── terraloka/     (masih kosong)
+│   │       ├── terraloka/     1.jpg, 2.jpg, 3.jpg
 │   │       └── ...            gestify, medisight, academic, dll.
 │   │
 │   ├── css/style.css          Semua tampilan (warna, ukuran, animasi)
@@ -40,10 +48,11 @@ portfolio/
 │       ├── main.js            Logika beranda (membaca portfolio.json)
 │       ├── project.js         Logika halaman detail proyek
 │       ├── mockup.js          Membuat preview proyek (bingkai iPhone/iPad/
-│       │                        browser + latar gradien) dari foto proyek
+│       │                        browser) dari foto proyek
 │       └── cv.js              Logika halaman CV (membaca cv.json)
 │
-├── index.html                 Mengarahkan pengunjung ke folder public/
+├── index.html                 Cadangan: mengarahkan ke folder public/ kalau
+│                              Pages memakai mode "Deploy from a branch"
 ├── .github/workflows/pages.yml  Otomatis publikasi ke GitHub Pages saat push
 ├── .nojekyll                  Supaya GitHub tidak mengubah README jadi halaman
 └── README.md                  File ini
@@ -83,7 +92,7 @@ Kalau kamu tidak punya versi tanpa latar, hapus baris `"cutout": "ayu-cutout.png
    ```
 
    - Cukup tulis **nama file saja**, folder ditambahkan otomatis.
-   - **Foto pertama** tampil paling depan di kartu proyek. **Foto kedua** tampil miring di belakangnya, jadi kartunya terlihat seperti mockup yang diedit.
+   - **Foto pertama** tampil paling depan di kartu proyek. **Foto kedua dan seterusnya** tampil di samping atau di belakangnya.
    - Semua foto juga muncul di galeri halaman detail proyek.
 3. Commit & push.
 
@@ -153,6 +162,7 @@ Di `public/data/portfolio.json`, salin satu blok proyek di bagian `"projects"` l
   "description": { "id": "Ringkasan singkat…", "en": "Short summary…" },
   "team": { "id": "Peran saya", "en": "My role" },
   "url": "https://link-demo-atau-app-store",
+  "links": ["https://link-tambahan-misalnya-testflight"],
   "repo": "https://github.com/…",
   "tags": ["Swift", "SwiftUI"],
   "featured": true,
@@ -167,8 +177,9 @@ Di `public/data/portfolio.json`, salin satu blok proyek di bagian `"projects"` l
 ```
 
 - Urutan di file = urutan di situs. Beranda menampilkan 6 proyek pertama, sisanya lewat tombol "tampilkan lainnya".
-- `\n` = baris baru (jadi poin terpisah). `*kata*` = disorot hijau.
-- Baris pertama `"impact"` muncul sebagai label kecil di kartu proyek.
+- `\n` = baris baru (jadi poin terpisah). `*kata*` = ditebalkan (di bagian About: berwarna ungu).
+- Baris pertama `"impact"` muncul di bawah judul di kartu proyek.
+- `"url"` jadi tombol utama di halaman proyek, `"links"` (opsional) jadi link di sampingnya. Alamat App Store, TestFlight dan Google Play dikenali otomatis.
 - Buat folder fotonya: `public/images/projects/namaproyek/`.
 
 **Preview di bagian Pengalaman:** setiap pengalaman bisa menampilkan preview satu proyek. Di `"experiences"`, isi `"project": "p-kilau"` (id proyeknya).

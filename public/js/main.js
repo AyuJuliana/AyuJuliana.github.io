@@ -6,25 +6,7 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = (s = '') => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const safeUrl = (u = '') => { const v = String(u).trim(); return v && (/^(https?:|mailto:|tel:)/i.test(v) || !/^[a-z][\w+.-]*:/i.test(v)) ? v : ''; };
-  const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  const PALETTES = [
-    ['#5b21b6', '#8b5cf6', '#b4f461'],
-    ['#14532d', '#3ddc84', '#8b5cf6'],
-    ['#2e1065', '#7c3aed', '#3ddc84'],
-    ['#1a2e05', '#84cc16', '#c9b8ff'],
-    ['#3b0764', '#a855f7', '#b4f461']
-  ];
-  const FONT_URL = {
-    'Plus Jakarta Sans': 'Plus+Jakarta+Sans:wght@500;600;700;800',
-    'Syne': 'Syne:wght@500;600;700;800',
-    'Unbounded': 'Unbounded:wght@500;600;700;800',
-    'Space Grotesk': 'Space+Grotesk:wght@500;600;700',
-    'Bricolage Grotesque': 'Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800',
-    'Playfair Display': 'Playfair+Display:wght@500;600;700;800',
-    'Archivo': 'Archivo:wght@500;600;700;800;900'
-  };
 
   /* ---------- State ---------- */
   let data = null;
@@ -61,22 +43,12 @@
     return main.length ? { main, rest } : { main: list, rest: [] };
   }
 
-  /* Ikon garis sederhana (hero & keahlian) */
-  const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  /* Ikon LinkedIn & GitHub di hero */
   const ICONS = {
     github: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>',
     linkedin: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>',
-    ai: svg('<rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9.5 10.5h5v3h-5zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>'),
-    code: svg('<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>'),
-    qa: svg('<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.8 12.2 2.2 2.2 4.4-4.6"/>'),
-    design: svg('<path d="M4 20l4.2-1.1L19.5 7.6a2.1 2.1 0 0 0-3-3L5.1 15.8 4 20Z"/><path d="m14.5 6.5 3 3"/>'),
-    lang: svg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'),
-    spark: svg('<path d="M12 3c.8 5 3.9 8.1 9 9-5.1.9-8.2 4-9 9-.8-5-3.9-8.1-9-9 5.1-.9 8.2-4 9-9Z"/>')
   };
   const iconKey = label => /git\s*hub/i.test(label) ? 'github' : /linked\s*in/i.test(label) ? 'linkedin' : '';
-  const skillIcon = g => /data|ai|machine|ml/i.test(g) ? 'ai' : /software|engineer|program|develop/i.test(g) ? 'code'
-    : /quality|qa|test/i.test(g) ? 'qa' : /design|tool/i.test(g) ? 'design' : /lang|bahasa/i.test(g) ? 'lang' : 'spark';
-
   /* Halaman detail proyek: /project/<id>?lang=..&role=.. */
   const projectHref = pr => {
     const q = new URLSearchParams();
@@ -85,32 +57,6 @@
     q.set('id', pr.id);
     return `project.html?${q}`;
   };
-  const coverOf = item => item.image || (item.images || [])[0] || '';
-  const media = (item, i) => {
-    const src = coverOf(item);
-    if (src) return `<img src="${esc(src)}" alt="${esc(item.title || '')}" loading="lazy">`;
-    const [c1, c2, c3] = PALETTES[i % PALETTES.length];
-    const initial = esc((item.title || '?').trim().charAt(0).toUpperCase());
-    return `<div class="ph" style="--c1:${c1};--c2:${c2};--c3:${c3}"><b>${initial}</b></div>`;
-  };
-
-  /* ---------- Loader (penuh hanya pada kunjungan pertama per sesi) ---------- */
-  let seen = false;
-  try { seen = sessionStorage.getItem('pf_seen') === '1'; sessionStorage.setItem('pf_seen', '1'); } catch {}
-  let progress = 0, target = 30;
-  const countEl = $('#loaderCount'), barEl = $('#loaderBar');
-  const tick = setInterval(() => {
-    progress += Math.max(seen ? 8 : 2, (target - progress) * (seen ? 0.4 : 0.18));
-    if (progress > target) progress = target;
-    countEl.textContent = Math.round(progress);
-    barEl.style.width = progress + '%';
-    if (progress >= 100) {
-      clearInterval(tick);
-      setTimeout(() => { document.body.classList.replace('is-loading', 'is-loaded'); startRoles(); }, seen ? 0 : 180);
-    }
-  }, 24);
-  if (seen) document.body.classList.add('is-quick');
-
   /* Nama file saja ("1.png") → folder foto proyek: images/projects/<id>/1.png */
   const withPhotos = d => {
     const at = (dir, f) => f && !f.includes('/') ? `${dir}/${f}` : f;
@@ -134,8 +80,6 @@
     pr.cutout = at('images', pr.cutout);
     pr.icon = at('images', pr.icon);
     pr.icon2 = at('images', pr.icon2);
-    pr.heroPhoto = at('images', pr.heroPhoto);
-    if (window.navIcon) window.navIcon(pr.icon, pr.icon2);
     return d;
   };
 
@@ -144,10 +88,8 @@
     applyTheme(data.settings || {});
     lang = pickLang();
     role = pickRole();
-    target = 70;
-    const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
-    return fonts.then(() => { render(); target = 100; });
-  }).catch(err => { console.error(err); target = 100; });
+    render();
+  }).catch(err => console.error(err)).finally(() => document.body.classList.add('is-ready'));
 
   function pickLang() {
     const codes = (data.settings?.languages || []).map(l => l.code);
@@ -190,7 +132,7 @@
     }, reduceMotion ? 0 : 160);
   }
 
-  /* ---------- Tema (warna & font dari admin) ---------- */
+  /* ---------- Tema (warna dari settings.theme) ---------- */
   function applyTheme(s) {
     const t = s.theme || {};
     const root = document.documentElement.style;
@@ -198,7 +140,6 @@
     if (t.purpleDeep) root.setProperty('--purple-deep', t.purpleDeep);
     if (t.green) root.setProperty('--green', t.green);
     if (t.bg) { root.setProperty('--bg', t.bg); $('meta[name=theme-color]').content = t.bg; }
-    /* font dikunci: hanya Instrument Serif + DM Sans (pengaturan font admin diabaikan) */
   }
 
   /* ---------- Render semua (dipanggil ulang saat ganti bahasa / role) ---------- */
@@ -217,13 +158,12 @@
 
     $$('[data-i18n]').forEach(el => { el.textContent = ui(el.dataset.i18n); });
     $$('[data-i18n-ph]').forEach(el => { el.placeholder = ui(el.dataset.i18nPh); });
-    $('#scrollText').textContent = ui('hero_scroll');
 
     const headline = role ? (tr(role.headline) || tr(role.name)) : tr(p.role);
     const display = { name: p.name, heroName: p.heroName || p.name, role: headline, tagline: tr(p.tagline), location: tr(p.location) };
     $$('[data-bind]').forEach(el => { el.textContent = display[el.dataset.bind] || ''; });
     document.title = `${display.tabName || 'Ayu Juliana'} — ${headline || ui('hero_portfolio')}`;
-    $('#year').textContent = $('#footYear').textContent = new Date().getFullYear();
+    $('#footYear').textContent = new Date().getFullYear();
 
     const status = $('#navStatus');
     status.classList.toggle('is-off', !p.available);
@@ -245,7 +185,6 @@
       firstRender = false;
     } else {
       $$('.reveal').forEach(el => el.classList.add('is-in'));
-      fitHero();
     }
     updateAboutWords();
     updateSpy();
@@ -283,43 +222,12 @@
 
   /* ---------- Hero ---------- */
   function renderHero(p) {
-    const full = (p.heroName || p.name || 'Portfolio').trim();
-    const parts = full.split(/\s+/);
-    const cut = Math.ceil(parts.length / 2);
-    const first = parts.length > 1 ? parts.slice(0, cut).join(' ') : parts[0];
-    const last = parts.length > 1 ? parts.slice(cut).join(' ') : '';
-    const title = $('#heroTitle');
-    title.setAttribute('aria-label', full);
-    const lines = $$('.hero__line', title);
-    if (title.dataset.name !== full) {
-      title.dataset.name = full;
-      [first, last].forEach((text, li) => {
-        lines[li].innerHTML = [...text].map((ch, i) =>
-          `<span class="char" style="transition-delay:${(0.3 + li * 0.1 + i * 0.03).toFixed(3)}s">${ch === ' ' ? '&nbsp;' : esc(ch)}</span>`
-        ).join('');
-        lines[li].setAttribute('aria-hidden', 'true');
-      });
-      addEventListener('resize', fitHero);
-      if (document.fonts) document.fonts.ready.then(fitHero);
-    }
-
-    // Foto di hero
-    const hp = $('#heroPhoto');
-    if (hp) hp.hidden = !p.heroPhoto;
-    if (p.heroPhoto && !hp.firstElementChild) hp.innerHTML = `<img src="${esc(p.heroPhoto)}" alt="${esc(p.name || '')}"><span class="hero__sticker" aria-hidden="true">✦</span>`;
-
-    // LinkedIn & GitHub sebagai tombol ikon di samping tombol CV
+    const face = p.icon2 || p.avatar, av = $('#heroAvatar');
+    av.hidden = !face;
+    if (face) av.src = face;
     $('#heroSocials').innerHTML = (p.socials || []).filter(x => safeUrl(x.url) && ICONS[iconKey(x.label)]).map(x =>
-      `<a class="hero__social" href="${esc(x.url)}" target="_blank" rel="noopener" aria-label="${esc(x.label)}" title="${esc(x.label)}" data-cursor>${ICONS[iconKey(x.label)]}</a>`).join('');
-    fitHero();
-
-    const cv = cvUrl();
-    $('#heroCv').href = cv;
-
-    $$('.hero__intro, .hero__info, .hero__scroll, .hero__meta, .rolebar').forEach((el, i) => {
-      el.classList.add('fade-up');
-      el.style.transitionDelay = (0.75 + i * 0.08) + 's';
-    });
+      `<a href="${esc(x.url)}" target="_blank" rel="noopener" aria-label="${esc(x.label)}" title="${esc(x.label)}">${ICONS[iconKey(x.label)]}</a>`).join('');
+    $('#heroCv').href = cvUrl();
   }
 
   /* CV: file/link khusus role → link CV umum → CV otomatis */
@@ -327,85 +235,6 @@
     const auto = `cv.html?lang=${encodeURIComponent(lang)}${role ? `&role=${encodeURIComponent(role.slug || role.id)}` : ''}`;
     if (role) return safeUrl(role.cv) || auto;
     return safeUrl(data.profile?.resume) || auto;
-  }
-
-  let roleIndex = 0, roleTimer = null;
-  function startRoles() {
-    if (roleTimer || reduceMotion) return;
-    roleTimer = setInterval(() => {
-      const items = $$('#rolesBox .role');
-      if (items.length < 2) return;
-      const cur = items[roleIndex % items.length];
-      roleIndex = (roleIndex + 1) % items.length;
-      const next = items[roleIndex];
-      cur.classList.remove('is-on'); cur.classList.add('is-out');
-      next.classList.remove('is-out'); next.classList.add('is-on');
-      setTimeout(() => cur.classList.remove('is-out'), 700);
-    }, 2400);
-  }
-
-  function fitHero() {
-    const title = $('#heroTitle');
-    const lines = $$('.hero__line', title);
-    title.style.fontSize = '100px';
-    const avail = title.clientWidth;
-    let widest = 0;
-    lines.forEach(l => {
-      if (!l.children.length) return;
-      const pad = parseFloat(getComputedStyle(l).paddingLeft) || 0;
-      const w = [...l.children].reduce((s, c) => s + c.getBoundingClientRect().width, 0) + pad;
-      widest = Math.max(widest, w);
-    });
-    if (!widest) return;
-    const maxByHeight = innerHeight * (innerWidth < 640 ? 0.12 : 0.16);
-    const maxPx = innerWidth < 640 ? 96 : 168;
-    title.style.fontSize = Math.min((avail / widest) * 100 * 0.98, maxByHeight, maxPx) + 'px';
-    placeBuddy();
-  }
-
-  /* Foto kecil yang menggantung di samping nama besar — bisa ditarik kiri-kanan */
-  function placeBuddy() {
-    const title = $('#heroTitle');
-    const src = data?.profile?.icon2;
-    const first = $('.hero__line', title);
-    const last = first && first.lastElementChild;
-    let b = $('#heroBuddy');
-    if (!src || !last) { if (b) b.hidden = true; return; }
-    if (!b) {
-      b = document.createElement('i');
-      b.id = 'heroBuddy'; b.className = 'hero__buddy'; b.setAttribute('aria-hidden', 'true');
-      b.innerHTML = `<img src="${esc(src)}" alt="" draggable="false"><span class="hero__snack">🍿</span>`;
-      title.appendChild(b);
-      if (window.swingify) window.swingify(b);
-    }
-    b.hidden = false;
-    const fs = parseFloat(getComputedStyle(title).fontSize) || 80;
-    const tr_ = title.getBoundingClientRect();
-    const right = el => el.getBoundingClientRect().right - tr_.left;
-    const lines = [...title.querySelectorAll('.hero__line')].map(l => l.lastElementChild).filter(Boolean);
-    const nameRight = Math.max(...lines.map(right));       // sisi kanan seluruh nama
-    const roleEl = document.querySelector('.hero__meta > span:last-child');
-    const rr = roleEl ? roleEl.getBoundingClientRect() : null;
-    // selalu menggantung tepat di tengah tulisan peran
-    const cx = rr ? (rr.left + rr.right) / 2 - tr_.left : title.clientWidth / 2;
-    const roleBottom = rr ? rr.bottom - tr_.top : -fs;      // relatif terhadap atas judul
-    let size = Math.min(fs * 1.5, 300), top, str;
-    const sideRoom = cx - nameRight - fs * 0.3;            // ruang di kiri tengah-foto sampai nama
-    if (sideRoom >= size / 2) {
-      // layar lebar: foto di kanan nama, sejajar tengah judul
-      top = Math.max(fs * 0.2, (tr_.height - size) / 2);
-      str = Math.max(34, top - roleBottom - 10);
-    } else {
-      // layar sempit: foto menggantung di ruang antara tulisan peran dan nama
-      const gap = -roleBottom;                              // jarak vertikal peran → atas judul
-      str = Math.min(70, Math.max(30, gap * 0.28));
-      size = Math.max(48, Math.min(size, gap - str - 24, title.clientWidth * 0.4));
-      top = roleBottom + str + 10;
-    }
-    b.style.setProperty('--s', size.toFixed(1) + 'px');
-    b.style.setProperty('--str', str.toFixed(1) + 'px');
-    b.style.left = (cx - size / 2).toFixed(1) + 'px';
-    b.style.top = top.toFixed(1) + 'px';
   }
 
   /* ---------- Tentang ---------- */
@@ -483,25 +312,13 @@
     const memoji = Boolean(p.aboutPhoto && p.aboutAnimate === 'memoji');
     av.classList.toggle('is-cutout', !p.aboutPhoto && Boolean(p.cutout));
     av.classList.toggle('is-memoji', memoji);
-    ['is-flippable', 'is-flipped', 'is-mosaic', 'has-flipped'].forEach(c => av.classList.remove(c));
-    ['role', 'tabindex', 'aria-label'].forEach(a => av.removeAttribute(a));
     av.innerHTML = aboutImg
       ? `<img src="${esc(aboutImg)}" alt="${esc(p.name || '')}" loading="lazy">${memoji ? MEMOJI_SVG : ''}`
       : `<span class="ph-initial">${esc((p.heroName || p.name || 'P').charAt(0))}</span>`;
     if (memoji) tintLids(av);
 
-    // stiker kecil di atas foto supaya sisi kanan tidak kosong
-    if (aboutImg) {
-      const open = lang === 'id' ? 'Terbuka untuk peluang' : 'Open to opportunities';
-      const tags = [tr(p.location) && ['📍', tr(p.location)], ['📊', (p.roles || [])[1]], ['✨', (p.roles || [])[0]]].filter(t => t && t[1]);
-      $('#avatar').insertAdjacentHTML('beforeend', tags.map((t, i) => `<span class="about__tag about__tag--${i + 1}"><i>${t[0]}</i>${esc(t[1])}</span>`).join(''));
-    }
-
     $('#stats').innerHTML = (p.stats || []).map(s =>
       `<div class="stat reveal"><b>${esc(s.value)}</b><span>${esc(tr(s.label))}</span></div>`).join('');
-
-    $('#resumeBtn').hidden = false;
-    $('#resumeBtn').href = cvUrl();
   }
 
   /* ---------- Tombol "Tampilkan N lainnya" ---------- */
@@ -528,32 +345,27 @@
 
   /* ---------- Proyek ---------- */
   const FIRST_PROJECTS = 6;
-  const metricOf = pr => String(tr(pr.impact) || '').split('\n').map(x => x.trim()).filter(Boolean)[0] || '';
-  const preview = (pr, i) => window.mockup(pr, i, { metric: metricOf(pr) });
+  const metricOf = pr => String(tr(pr.impact) || '').split('\n').map(x => x.trim()).filter(Boolean)[0]?.replace(/\*/g, '') || '';
 
   function renderProjects(all) {
     const ordered = [...split(all).main, ...split(all).rest];
     const main = ordered.slice(0, FIRST_PROJECTS), rest = ordered.slice(FIRST_PROJECTS);
     const list = expanded.projects ? ordered : main;
     projects = list;
-    $('#projectCount').textContent = String(ordered.length).padStart(2, '0');
     const ul = $('#projects');
     moreButton('projects', rest.length);
     if (!list.length) { ul.innerHTML = `<li class="empty">${esc(ui('projects_empty'))}</li>`; $('#filters').hidden = true; return; }
 
-    ul.innerHTML = list.map((pr, i) => {
+    ul.innerHTML = list.map(pr => {
       const cat = tr(pr.category);
-      const sub = [cat, pr.year].filter(Boolean).join(' · ');
       return `
       <li class="project reveal" data-cat="${esc(cat)}" data-collab="${pr.collaboration ? 1 : 0}">
-        <a class="pcard" href="${esc(projectHref(pr))}" data-cursor="${esc(ui('view'))}">
-          <span class="pcard__media">${preview(pr, i)}</span>
+        <a class="pcard" href="${esc(projectHref(pr))}">
+          <span class="pcard__media">${window.mockup(pr)}</span>
           <span class="pcard__body">
-            <span class="pcard__text">
-              <span class="pcard__title">${esc(pr.title)}</span>
-              <small>${esc(sub)}${pr.org ? ` — ${esc(pr.org)}` : ''}</small>
-            </span>
-            <span class="pcard__arrow" aria-hidden="true">↗</span>
+            <small>${esc([cat, pr.org, pr.year].filter(Boolean).join(' · '))}</small>
+            <span class="pcard__title">${esc(pr.title)}</span>
+            <span class="pcard__text">${esc(metricOf(pr))}</span>
           </span>
         </a>
       </li>`;
@@ -598,31 +410,28 @@
     const exps = expanded.experiences ? [...main, ...rest] : main;
     $('#experience').hidden = !all.length;
     $('#experiences').hidden = !exps.length;
-    $('#expCount').textContent = String(all.length).padStart(2, '0');
     moreButton('experiences', rest.length);
     expList = exps;
     renderTimeline($('#experiences'), exps, e => ({
-      when: `${esc(fmtMonth(e.start))} — ${e.current ? present : esc(fmtMonth(e.end))}${entryLogo(e)}`,
+      when: `${esc(fmtMonth(e.start))} — ${e.current ? present : esc(fmtMonth(e.end))}`, logo: orgLogo(e),
       title: tr(e.role), sub: [e.company, e.location].filter(Boolean).join(' · '), desc: tr(e.description),
       media: orgPhotos(e) + expMedia(e)
     }), main.length);
     makeClickable('#experiences', 'exp');
     const orgs = shown('organizations') ? (data.organizations || []) : [];
     $('#orgSection').hidden = !orgs.length;
-    $('#orgCount').textContent = String(orgs.length).padStart(2, '0');
     // Organisasi: baris seperti pengalaman, dengan foto kecil di bawah nama organisasi
     orgList = orgs;
     renderTimeline($('#organizations'), orgs, o => ({
-      when: `${esc(fmtMonth(o.start))} — ${o.end ? esc(fmtMonth(o.end)) : present}${orgLogo(o)}`,
+      when: `${esc(fmtMonth(o.start))} — ${o.end ? esc(fmtMonth(o.end)) : present}`, logo: orgLogo(o),
       title: tr(o.role), sub: o.company, desc: tr(o.description), media: orgPhotos(o)
     }));
     // seluruh baris bisa diklik → detail mengambang
     makeClickable('#organizations', 'org');
     const edu = shown('education') ? (data.education || []) : [];
     $('#eduSection').hidden = !edu.length;
-    $('#eduCount').textContent = String(edu.length).padStart(2, '0');
     renderTimeline($('#education'), edu, e => ({
-      when: `${esc(fmtMonth(e.start))} — ${e.end ? esc(fmtMonth(e.end)) : present}${orgLogo({ ...e, company: e.school })}`,
+      when: `${esc(fmtMonth(e.start))} — ${e.end ? esc(fmtMonth(e.end)) : present}`, logo: orgLogo({ ...e, company: e.school }),
       title: tr(e.degree), sub: e.school, desc: tr(e.description), extra: e.gpa ? `<span class="exp__gpa">GPA ${esc(e.gpa)}</span>` : ''
     }));
   }
@@ -635,7 +444,7 @@
       li.tabIndex = 0;
       li.setAttribute('role', 'button');
       li.setAttribute('aria-haspopup', 'dialog');
-      li.children[1].insertAdjacentHTML('beforeend', `<span class="org__more">${esc(ui('org_details') || 'Details')} →</span>`);
+      li.children[1].insertAdjacentHTML('beforeend', `<span class="org__more">${esc(ui('org_details') || 'Details')} ›</span>`);
     });
   }
 
@@ -648,7 +457,6 @@
   }
 
   // Logo organisasi (atau singkatannya kalau belum ada file logo)
-  const entryLogo = o => orgLogo(o);
   function orgLogo(o) {
     if (o.logo) return `<span class="org__logo"><img src="${esc(o.logo)}" alt="${esc(o.company || '')}" loading="lazy"></span>`;
     const name = String(o.company || '').split('—')[0];
@@ -675,13 +483,13 @@
         ${photos.length > 1 ? `
         <button class="omodal__nav omodal__nav--prev" type="button" data-step="-1" aria-label="Previous photo">‹</button>
         <button class="omodal__nav omodal__nav--next" type="button" data-step="1" aria-label="Next photo">›</button>
-        <div class="omodal__dots">${photos.map((_, k) => `<button type="button" data-go="${k}" aria-label="${k + 1} / ${photos.length}"${k ? '' : ' class="is-on"'}></button>`).join('')}<span class="mono">1 / ${photos.length}</span></div>` : ''}
+        <div class="omodal__dots">${photos.map((_, k) => `<button type="button" data-go="${k}" aria-label="${k + 1} / ${photos.length}"${k ? '' : ' class="is-on"'}></button>`).join('')}<span>1 / ${photos.length}</span></div>` : ''}
       </div>` : ''}
       <div class="omodal__text">
         <div class="omodal__head">
           ${orgLogo(o)}
           <div>
-            <div class="omodal__when mono">${esc(fmtMonth(o.start))} — ${o.end ? esc(fmtMonth(o.end)) : present}</div>
+            <div class="omodal__when">${esc(fmtMonth(o.start))} — ${o.end ? esc(fmtMonth(o.end)) : present}</div>
             <h3 class="omodal__title" id="orgModalTitle">${esc(tr(o.role))}</h3>
             ${sub ? `<div class="omodal__org">${esc(sub)}</div>` : ''}
           </div>
@@ -735,8 +543,7 @@
     return [...new Set(ids)].map(id => (data.projects || []).find(p => p.id === id)).filter(Boolean);
   }
   function expMedia(e) {
-    const all = data.projects || [];
-    const items = projectsOf(e).map(pr => `<a class="exp__media" href="${esc(projectHref(pr))}" data-cursor="${esc(ui('view'))}">${preview(pr, all.indexOf(pr))}<span>${esc(pr.title)} ↗</span></a>`);
+    const items = projectsOf(e).map(pr => `<a class="exp__media" href="${esc(projectHref(pr))}">${window.mockup(pr)}<span>${esc(pr.title)} ›</span></a>`);
     return items.length ? `<div class="exp__projects">${items.join('')}</div>` : '';
   }
 
@@ -748,9 +555,12 @@
         ? `<ul class="exp__desc exp__bullets">${bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>`
         : `<p class="exp__desc">${esc(bullets[0] || '')}</p>`;
       return `<li class="exp__item reveal${i >= mainCount ? ' is-other' : ''}">
-        <div class="exp__when">${m.when}</div>
-        <div><h3 class="exp__role">${esc(m.title)}</h3>${m.sub ? `<div class="exp__company">${esc(m.sub)}</div>` : ''}${m.extra || ''}${m.media || ''}</div>
-        ${desc}
+        <div>${m.logo || ''}</div>
+        <div>
+          <div class="exp__head"><h3 class="exp__role">${esc(m.title)}</h3><span class="exp__when">${m.when}</span></div>
+          ${m.sub ? `<div class="exp__company">${esc(m.sub)}</div>` : ''}${m.extra || ''}
+          ${desc}${m.media || ''}
+        </div>
       </li>`;
     }).join('');
   }
@@ -766,7 +576,7 @@
       const award = c.kind === 'award';
       const url = safeUrl(c.url);
       return `<article class="cert${award ? ' cert--award' : ''} reveal${i >= main.length ? ' is-other' : ''}">
-        <div class="cert__top"><span class="cert__kind">${esc(ui(award ? 'cert_kind_award' : 'cert_kind_cert'))}</span><span class="cert__icon" aria-hidden="true">${award ? '🏆' : '📜'}</span></div>
+        <span class="cert__kind">${esc(ui(award ? 'cert_kind_award' : 'cert_kind_cert'))}</span>
         ${c.image ? `<div class="cert__img"><img src="${esc(c.image)}" alt="" loading="lazy"></div>` : ''}
         <h3>${esc(tr(c.name))}</h3>
         <div class="cert__meta">${esc([c.issuer, fmtMonth(c.date)].filter(Boolean).join(' · '))}</div>
@@ -793,9 +603,8 @@
       const allOther = role && items.every(s => !fits(s));
       return `
       <div class="skill-group reveal${allOther ? ' is-other' : ''}">
-        <span class="skill-group__icon" aria-hidden="true">${ICONS[skillIcon(g)]}</span>
-        <h3>${esc(g)}<span>${String(items.length).padStart(2, '0')}</span></h3>
-        <div class="chips">${items.map((s, ci) => `<span class="chip${role && !fits(s) ? ' chip--dim' : ''}" style="--i:${ci}"><span class="chip__logo">${s.icon ? `<img class="chip__ico" src="https://cdn.simpleicons.org/${esc(s.icon)}/dccffd" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(s.name).charAt(0)}'))">` : esc(s.name).charAt(0)}</span><span class="chip__name">${esc(s.name)}</span></span>`).join('')}</div>
+        <h3>${esc(g)}</h3>
+        <div class="chips">${items.map(s => `<span class="chip${role && !fits(s) ? ' chip--dim' : ''}">${s.icon ? `<img class="chip__ico" src="https://cdn.simpleicons.org/${esc(s.icon)}/1d1d1f" alt="" loading="lazy" onerror="this.remove()">` : ''}${esc(s.name)}</span>`).join('')}</div>
       </div>`;
     }).join('');
     if (!all.length) $('#skills').hidden = true;
@@ -928,17 +737,15 @@
     words.forEach((w, i) => w.classList.toggle('is-on', i < n));
   }
 
-  /* ---------- Navigasi: sembunyi saat turun, progress, menu aktif, dock ---------- */
-  const nav = $('.nav'), bar = $('#progressBar'), dock = $('#dock');
+  /* ---------- Navigasi: garis bawah saat digulir, menu aktif, dock ---------- */
+  const nav = $('.nav'), dock = $('#dock');
   let lastY = 0, ticking = false, dockY = 0;
   function onScroll() {
     const y = scrollY;
     const goingUp = y < lastY;
-    nav.classList.toggle('is-scrolled', y > 40);
-    nav.classList.toggle('is-hidden', y > lastY && y > 400 && !document.body.classList.contains('menu-open'));
+    nav.classList.toggle('is-scrolled', y > 8);
     lastY = y;
     const max = document.documentElement.scrollHeight - innerHeight;
-    bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
     const heroBottom = $('#top').offsetHeight - 80;
     const nearEnd = y > max - 180;
     // di HP dock hanya muncul saat menggulir ke atas agar tidak menutupi konten

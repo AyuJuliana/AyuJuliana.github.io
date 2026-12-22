@@ -1,27 +1,11 @@
 /* =========================================================
    Halaman detail proyek — /project/<id>?lang=en&role=data-science
-   Isi: foto, ringkasan, latar belakang, kontribusi, dampak.
+   Isi: ringkasan, foto, info, lalu ceritanya.
    ========================================================= */
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (s = '') => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const safeUrl = (u = '') => { const v = String(u).trim(); return v && (/^(https?:|mailto:|tel:)/i.test(v) || !/^[a-z][\w+.-]*:/i.test(v)) ? v : ''; };
-  const PALETTES = [
-    ['#5b21b6', '#8b5cf6', '#b4f461'],
-    ['#14532d', '#3ddc84', '#8b5cf6'],
-    ['#2e1065', '#7c3aed', '#3ddc84'],
-    ['#1a2e05', '#84cc16', '#c9b8ff'],
-    ['#3b0764', '#a855f7', '#b4f461']
-  ];
-  const FONT_URL = {
-    'Syne': 'Syne:wght@500;600;700;800',
-    'Unbounded': 'Unbounded:wght@500;600;700;800',
-    'Space Grotesk': 'Space+Grotesk:wght@500;600;700',
-    'Bricolage Grotesque': 'Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800',
-    'Playfair Display': 'Playfair+Display:wght@500;600;700;800',
-    'Archivo': 'Archivo:wght@500;600;700;800;900'
-  };
-
   const params = new URLSearchParams(location.search);
   const projectId = params.get('id') || '';
   let data, lang, role;
@@ -32,7 +16,7 @@
     return v[lang] || v[data.settings?.defaultLang] || v.en || Object.values(v).find(Boolean) || '';
   };
   const ui = k => data.ui?.[lang]?.[k] || data.ui?.[data.settings?.defaultLang]?.[k] || data.ui?.en?.[k] || '';
-  // *kata* → sorotan hijau, sama seperti "Tentang saya"
+  // *kata* → ditebalkan
   const rich = s => esc(s).replace(/\*([^*\n]+)\*/g, '<mark>$1</mark>');
   const lines = s => String(s || '').split('\n').map(x => x.trim().replace(/^[-•·]\s*/, '')).filter(Boolean);
   const fits = item => !role || !item.roles?.length || item.roles.includes(role.id);
@@ -45,13 +29,6 @@
       p.image = at(dir, p.image);
       p.images = (p.images || []).map(f => at(dir, f));
     });
-    const pr = d.profile || {};
-    pr.avatar = at('images', pr.avatar);
-    pr.aboutPhoto = at('images', pr.aboutPhoto);
-    pr.cutout = at('images', pr.cutout);
-    pr.icon = at('images', pr.icon);
-    pr.icon2 = at('images', pr.icon2);
-    if (window.navIcon) window.navIcon(pr.icon, pr.icon2);
     return d;
   };
 
@@ -73,7 +50,6 @@
     if (t.purpleDeep) root.setProperty('--purple-deep', t.purpleDeep);
     if (t.green) root.setProperty('--green', t.green);
     if (t.bg) { root.setProperty('--bg', t.bg); $('meta[name=theme-color]').content = t.bg; }
-    /* font dikunci: hanya Instrument Serif + DM Sans (pengaturan font admin diabaikan) */
   }
 
   const query = (id = projectId) => {
@@ -126,29 +102,26 @@
     const photos = [...new Set([pr.image, ...(pr.images || [])].filter(Boolean))];
     const pos = Math.max(idx, 0);
 
+    // Link di bawah judul: yang pertama jadi tombol utama. "links" = link tambahan.
     const links = [
-      safeUrl(pr.url) && `<a href="${esc(pr.url)}" target="_blank" rel="noopener">${esc(host(pr.url) || ui('project_live'))} ↗</a>`,
-      safeUrl(pr.repo) && `<a href="${esc(pr.repo)}" target="_blank" rel="noopener">${esc(ui('project_code'))} ↗</a>`
-    ].filter(Boolean);
+      ...[pr.url, ...(pr.links || [])].filter(safeUrl).map(u => [u, storeName(u) || host(u) || ui('project_live')]),
+      ...[pr.repo].filter(safeUrl).map(u => [u, ui('project_code')])
+    ];
 
-    // Tabel info singkat: label kecil di kiri, isi di kanan
     const facts = [
       team && [ui('story_role'), esc(team)],
       pr.org && [ui('story_org'), esc(pr.org)],
-      cat && [ui('story_category'), esc(cat)],
       pr.year && [ui('story_year'), esc(pr.year)],
-      impact[0] && [ui('story_impact_short'), rich(impact[0])],
-      (pr.tags || []).length && [ui('story_stack'), esc(pr.tags.join(', '))],
-      links.length && [ui('story_links'), links.join('<span class="pj__sep">·</span>')]
+      (pr.tags || []).length && [ui('story_stack'), esc(pr.tags.join(', '))]
     ].filter(Boolean);
 
     const prose = text => lines(text).map(l => `<p>${rich(l)}</p>`).join('');
     const list = items => `<ul class="pj__list">${items.map(l => `<li>${rich(l)}</li>`).join('')}</ul>`;
-    const section = (title, body) => `<section class="pj__sec"><h2>${esc(title)}</h2>${body}</section>`;
+    const section = (title, body) => `<section class="pj__sec"><h2>${esc(title)}</h2><div>${body}</div></section>`;
     // Langkah berpikir bernomor; "Judul singkat: isi" → judul ditebalkan
     const steps = items => `<ol class="pj__steps">${items.map(l => {
       const m = l.match(/^([^:]{2,48}):\s+(.+)$/);
-      return `<li>${m ? `<strong>${rich(m[1])}</strong>${rich(m[2].charAt(0).toUpperCase() + m[2].slice(1))}` : rich(l)}</li>`;
+      return `<li>${m ? `<strong>${rich(m[1])}</strong>${rich(/^[a-z][A-Z]/.test(m[2]) ? m[2] : m[2].charAt(0).toUpperCase() + m[2].slice(1))}` : rich(l)}</li>`;
     }).join('')}</ol>`;
     const story = [
       background && section(ui('story_background'), prose(background)),
@@ -160,30 +133,31 @@
       learned.length && section(ui('story_learned'), list(learned))
     ].filter(Boolean).join('');
 
-    const extra = photos;
-
     // Proyek lain: tiga berikutnya dalam urutan yang sama seperti di beranda
     const more = [];
-    for (let k = 1; k < list_.length && more.length < 3; k++) more.push([list_[(pos + k) % list_.length], (pos + k) % list_.length]);
+    for (let k = 1; k < list_.length && more.length < 3; k++) more.push(list_[(pos + k) % list_.length]);
 
     main.innerHTML = `
       <header class="pj__hero">
-        <h1 class="pj__title">${esc(pr.title)}</h1>
+        ${cat ? `<p class="pj__eyebrow">${esc(cat)}</p>` : ''}
+        <h1 class="pj__title${pr.title.length > 24 ? ' is-long' : ''}">${esc(pr.title)}</h1>
         ${summary ? `<p class="pj__lead">${rich(summary)}</p>` : ''}
+        ${links.length ? `<div class="pj__cta">${links.map(([u, l], k) =>
+          `<a class="btn ${k ? 'btn--link' : 'btn--primary'}" href="${esc(u)}" target="_blank" rel="noopener"><span>${esc(l)}</span></a>`).join('')}</div>` : ''}
       </header>
 
-      ${facts.length ? `<dl class="pj__facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}
+      ${photos.length ? `<section class="pj__gallery">${gallery(pr, photos)}</section>` : ''}
 
-      ${extra.length ? `<section class="pj__gallery pj__gallery--top">${gallery(pr, extra)}</section>` : ''}
+      ${facts.length ? `<dl class="pj__facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}
 
       ${story ? `<div class="pj__story">${story}</div>` : ''}
 
       ${more.length ? `
       <section class="pj__more">
         <h2>${esc(ui('story_more'))}</h2>
-        <div class="pj__cards">${more.map(([m, i]) => `
+        <div class="pj__cards">${more.map(m => `
           <a class="pj__card" href="project.html?${query(m.id)}">
-            <span class="pj__card-img">${window.mockup(m, i)}</span>
+            <span class="pj__card-img">${window.mockup(m)}</span>
             <span class="pj__card-title">${esc(m.title)}</span>
             <span class="pj__card-sub">${esc([tr(m.category), m.year].filter(Boolean).join(' · '))}</span>
           </a>`).join('')}</div>
@@ -206,10 +180,10 @@
   function gallery(pr, imgs) {
     const phone = pr.device === 'android', framed = pr.device === 'ios';
     const shot = (src, k, cls, style = '') => `<button type="button" class="${cls}" data-shot="${k}"${style ? ` style="${style}"` : ''} aria-label="${esc(pr.title)} — ${k + 1}">${phone ? '<i class="pj__punch"></i>' : ''}<img src="${esc(src)}" alt="${esc(pr.title)} — ${k + 1}" loading="lazy"></button>`;
-    if (framed) return `<div class="pj__phones pj__phones--framed">${imgs.map((s, k) => `<button type="button" class="pj__shotp" data-shot="${k}" aria-label="${esc(pr.title)} — ${k + 1}"><img src="${esc(s)}" alt="${esc(pr.title)} — ${k + 1}" loading="lazy"></button>`).join('')}</div>`;
+    if (framed) return `<div class="pj__phones">${imgs.map((s, k) => `<button type="button" class="pj__shotp" data-shot="${k}" aria-label="${esc(pr.title)} — ${k + 1}"><img src="${esc(s)}" alt="${esc(pr.title)} — ${k + 1}" loading="lazy"></button>`).join('')}</div>`;
     if (phone) return `<div class="pj__phones">${imgs.map((s, k) => shot(s, k, 'pj__phone')).join('')}</div>`;
     const sp = spans(imgs.length);
-    return `<div class="pj__grid">${imgs.map((s, k) => shot(s, k, 'pj__shot', `--span:${sp[k]};--src:url('${encodeURI(s).replace(/'/g, '%27')}')`)).join('')}</div>`;
+    return `<div class="pj__grid">${imgs.map((s, k) => shot(s, k, 'pj__shot', `--span:${sp[k]}`)).join('')}</div>`;
   }
 
   /* Foto yang gagal dimuat (file hilang) dibuang, lalu susunan grid dihitung ulang */
@@ -269,9 +243,9 @@
     try { return new URL(u).host.replace(/^www\./, ''); } catch { return ''; }
   }
 
-  function placeholder(item, i) {
-    const [c1, c2, c3] = PALETTES[i % PALETTES.length];
-    return `<div class="ph" style="--c1:${c1};--c2:${c2};--c3:${c3}"><b>${esc((item.title || '?').trim().charAt(0).toUpperCase())}</b></div>`;
+  // Tautan toko aplikasi pakai nama tokonya, bukan alamat situsnya
+  function storeName(u) {
+    return { 'apps.apple.com': 'App Store', 'testflight.apple.com': 'TestFlight', 'play.google.com': 'Google Play' }[host(u)] || '';
   }
 
   $('#langSwitch').addEventListener('click', e => {

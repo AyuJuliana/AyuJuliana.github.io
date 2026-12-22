@@ -98,7 +98,7 @@ const SCHEMAS = {
   },
   projects: {
     roles: 'array', title: 'string', category: 'i18n', year: 'string', org: 'string', description: 'i18n',
-    team: 'i18n', image: 'string', images: 'array', url: 'string', repo: 'string', tags: 'array',
+    team: 'i18n', image: 'string', images: 'array', url: 'string', links: 'array', repo: 'string', tags: 'array',
     featured: 'boolean', collaboration: 'boolean',
     background: 'i18n', product: 'i18n', contribution: 'i18n', impact: 'i18n', learned: 'i18n',
     process: 'i18n', model: 'i18n'
