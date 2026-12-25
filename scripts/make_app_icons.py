@@ -1,6 +1,6 @@
-"""Buat ikon dan gambar pratinjau situs dari memoji (images/memoji.jpg).
+"""Buat ikon situs dari memoji (images/memoji.jpg) dan gambar pratinjau link dari foto asli.
 
-Tidak dijalankan otomatis. Jalankan lagi di Mac kalau memoji, nama, atau jabatan berubah:
+Tidak dijalankan otomatis. Jalankan lagi di Mac kalau memoji, foto, nama, atau jabatan berubah:
     python3 -m venv .venv && .venv/bin/pip install pillow
     .venv/bin/python scripts/make_app_icons.py
 Hasilnya di public/images/app/:
@@ -8,7 +8,7 @@ Hasilnya di public/images/app/:
     tab-moods.webp           4 ekspresi berjajar untuk js/tab-icon.js: biasa, kedip, mengedip satu mata, tidur
     icon-192/512, maskable   ikon saat situs dipasang di layar HP (site.webmanifest)
     apple-touch-icon.png     ikon layar utama iPhone
-    preview.jpg              gambar saat link dibagikan (WhatsApp, LinkedIn, dan lainnya)
+    share.jpg                gambar saat link dibagikan (WhatsApp, LinkedIn, dan lainnya)
 """
 from math import cos, radians, sin
 from pathlib import Path
@@ -20,9 +20,11 @@ OUT = IMAGES / "app"
 S = 3                                  # digambar 3x lebih besar, lalu dikecilkan supaya halus
 FLOOR = 790                            # di bawah garis ini hanya latar
 FONT = "/System/Library/Fonts/HelveticaNeue.ttc"
-NAME = ("Ni Komang", "Ayu Juliana")
-ROLE = ("Machine Learning Engineer", "& Data Scientist")
-TAGLINE = ("Turning data into insight,", "and ideas into meaningful apps.")
+PHOTO, PHOTO_BOX = "profile with snack.jpeg", (136, 128, 490)   # foto yang sama dengan di beranda, potongan: kiri, atas, sisi
+NAME, ROLE = ("Ni Komang", "Ayu Juliana"), "Machine Learning Engineer & Data Scientist"
+LIME, WHITE, PLUM = ("#bdf26d", "#14210a"), ("#f5f1fc", "#241545"), ("#3b2480", "#f5f1fc")
+CHIPS = [("Python", 190, 150, *LIME), ("Machine Learning", 146, 318, *WHITE), ("LLM", 206, 480, *PLUM),
+         ("Swift", 1000, 130, *WHITE), ("Computer Vision", 1054, 300, *PLUM), ("Core ML", 1010, 470, *LIME)]
 
 # Bentuk mulut dan gigi saat tersenyum lebar, sama seperti MEMOJI_SVG di js/main.js
 MOUTH = [(250, 360), (268, 380), (300, 394), (335, 395), (358, 396), (375, 391), (385, 384),
@@ -121,21 +123,28 @@ def font(size, bold=True):
     return ImageFont.truetype(FONT, size, index=1 if bold else 0)
 
 
-def preview(art):
+def preview():
+    """Foto asli dan nama, semuanya di tengah: WhatsApp memotong gambar ini jadi kotak kecil
+    (x 285-915). Label keahlian ada di luar kotak itu, jadi tidak ikut terpotong."""
     w, h = 1200, 630
-    im = backdrop(w, h, center=(.76, .5), inner=(112, 78, 214), outer=(12, 8, 18))
-    tall = 600
-    memo = art.resize((round(art.width * tall / art.height), tall), Image.LANCZOS)
-    im.alpha_composite(memo, (w - memo.width - 48, h - tall))
+    im = backdrop(w * S, h * S, center=(.5, .32), inner=(122, 88, 222), outer=(16, 10, 30))
     d = ImageDraw.Draw(im)
+    x, y, r = w // 2 * S, 184 * S, 146 * S                       # lingkaran foto
+    d.ellipse((x - r - 9 * S, y - r - 9 * S, x + r + 9 * S, y + r + 9 * S), fill="#b79efa")
+    left, top, side = PHOTO_BOX
+    face = Image.open(IMAGES / PHOTO).convert("RGB").crop((left, top, left + side, top + side)).resize((2 * r, 2 * r), Image.LANCZOS)
+    mask = Image.new("L", face.size, 0)
+    ImageDraw.Draw(mask).ellipse((0, 0, 2 * r - 1, 2 * r - 1), fill=255)
+    im.paste(face, (x - r, y - r), mask)
     for i, line in enumerate(NAME):
-        d.text((76, 84 + i * 92), line, font=font(88), fill="#f5f1fc")
-    for i, line in enumerate(ROLE):
-        d.text((80, 292 + i * 44), line, font=font(35), fill="#c3aeff")
-    for i, line in enumerate(TAGLINE):
-        d.text((80, 402 + i * 40), line, font=font(29, False), fill="#c9bfdb")
-    d.text((80, 524), "ayujuliana.github.io", font=font(27), fill="#f5f1fc")
-    return im.convert("RGB")
+        d.text((x, (408 + i * 84) * S), line, font=font(86 * S), fill="#f5f1fc", anchor="mm")
+    d.text((x, 578 * S), ROLE, font=font(28 * S), fill="#c3aeff", anchor="mm")
+    for text, cx, cy, fill, ink in CHIPS:
+        f = font(25 * S)
+        half = d.textlength(text, font=f) / 2 + 20 * S
+        d.rounded_rectangle((cx * S - half, (cy - 25) * S, cx * S + half, (cy + 25) * S), 25 * S, fill=fill)
+        d.text((cx * S, cy * S), text, font=f, fill=ink, anchor="mm")
+    return im.resize((w, h), Image.LANCZOS).convert("RGB")
 
 
 def main():
@@ -159,7 +168,7 @@ def main():
     # Android boleh memotong ikon jadi lingkaran, jadi memojinya dibuat lebih kecil
     tile(happy, (-190, -200, 990), 512).convert("RGB").save(OUT / "maskable-512.png", optimize=True)
     tile(happy, bust, 180).convert("RGB").save(OUT / "apple-touch-icon.png", optimize=True)
-    preview(happy).save(OUT / "preview.jpg", quality=88, optimize=True, progressive=True)
+    preview().save(OUT / "share.jpg", quality=88, optimize=True, progressive=True)
     for f in sorted(OUT.iterdir()):
         print(f"{f.name:22}{f.stat().st_size / 1024:6.1f} KB")
 

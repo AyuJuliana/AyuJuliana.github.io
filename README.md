@@ -57,8 +57,8 @@ portfolio/
 ├── scripts/                   Dijalankan otomatis saat publikasi supaya situs cepat:
 │   ├── optimize_images.py     membuat versi ringan semua foto
 │   └── speed_pages.py         menanam data beranda dan memberi versi css/js
-├── scripts/make_app_icons.py  Ikon tab, ikon layar HP, dan gambar pratinjau link dari memoji.
-│                              Jalankan sendiri kalau memoji, nama, atau jabatan berubah
+├── scripts/make_app_icons.py  Ikon tab dan ikon layar HP dari memoji, gambar pratinjau link dari foto.
+│                              Jalankan sendiri kalau memoji, foto, nama, atau jabatan berubah
 ├── .nojekyll                  Supaya GitHub tidak mengubah README jadi halaman
 └── README.md                  File ini
 ```
