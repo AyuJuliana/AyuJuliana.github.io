@@ -176,7 +176,7 @@ Di `public/data/portfolio.json`, salin satu blok proyek di bagian `"projects"` l
   "collaboration": true,
   "background": { "id": "Latar belakang…", "en": "Background…" },
   "contribution": { "id": "Poin 1\nPoin 2", "en": "Point 1\nPoint 2" },
-  "impact": { "id": "Hasil 1\nHasil 2", "en": "Result 1\nResult 2" },
+  "impact": { "id": "Dampak utama\nDampak lain\n*Angka atau penghargaan*", "en": "Main impact\nMore impact\n*Number or award*" },
   "images": [],
   "roles": [],
   "image": ""
@@ -185,7 +185,7 @@ Di `public/data/portfolio.json`, salin satu blok proyek di bagian `"projects"` l
 
 - Urutan di file = urutan di situs. Beranda menampilkan 6 proyek pertama, sisanya lewat tombol "tampilkan lainnya".
 - `\n` = baris baru (jadi poin terpisah). `*kata*` = ditebalkan (di bagian About: berwarna ungu).
-- Baris pertama `"impact"` muncul di bawah judul di kartu proyek.
+- Baris pertama `"impact"` adalah dampak utama: siapa yang terbantu dan apa yang jadi lebih mudah. Tampil di kartu proyek dan ditulis besar di halaman proyek. Baris pertama yang memuat `*bintang*` (angka atau penghargaan) tampil kecil di bawahnya.
 - `"url"` jadi tombol utama di halaman proyek, `"links"` (opsional) jadi link di sampingnya. Alamat App Store, TestFlight dan Google Play dikenali otomatis.
 - Buat folder fotonya: `public/images/projects/namaproyek/`.
 

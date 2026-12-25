@@ -426,8 +426,8 @@
         "en": "Trained a 23-class object detector with RF-DETR, using transfer learning from COCO-pretrained weights\nBuilt and balanced the dataset (1,900+ train / 235 val / 226 test images)\nGenerated 2,300+ synthetic images for under-represented classes such as Amoeba, Euglena, Ceratium and Frontonia\nAdded null images to cut false positives on empty microscope images\nDesigned the Supabase (PostgreSQL) schema and views that aggregate per-sample microorganism counts for the farm-manager dashboard"
       },
       "impact": {
-        "id": "*94.2% mAP@50* pada 23 kelas mikroorganisme\nUji kehidupan tanah dari berminggu-minggu di lab menjadi hitungan menit di lapangan\nFalse positive berkurang: sebelumnya muncul di 7 dari 15 gambar mikroskop kosong\nDirilis di *App Store*",
-        "en": "*94.2% mAP@50* across 23 microorganism classes\nSoil-life testing cut from weeks in a lab to minutes in the field\nFewer false positives, which had fired on 7 of 15 empty microscope images\nReleased on the *App Store*"
+        "id": "Petani bisa mengetahui kondisi tanahnya dengan cepat, lalu memutuskan langkah berikutnya untuk lahannya dengan lebih yakin\nHasil uji yang biasanya ditunggu berminggu-minggu dari lab bisa didapat dalam hitungan menit, langsung di lapangan\nPengelola kebun bisa melihat kondisi tiap petak dan tahu lahan mana yang perlu diperhatikan lebih dulu\n*94.2% mAP@50* pada 23 kelas mikroorganisme\nFalse positive berkurang: sebelumnya muncul di 7 dari 15 gambar mikroskop kosong\nDirilis di *App Store*",
+        "en": "Farmers can learn the condition of their soil quickly, then decide on the next step for their land with more confidence\nResults that usually take weeks to come back from a lab are ready in minutes, right in the field\nFarm managers can see the condition of each plot and know which one needs attention first\n*94.2% mAP@50* across 23 microorganism classes\nFewer false positives: they used to appear on 7 of 15 empty microscope images\nReleased on the *App Store*"
       },
       "images": [
         "1.jpg",
@@ -494,8 +494,8 @@
         "en": "Helped build the ring design flow: picking bands and gems, placing them on a hand model, sizing, and PDF export\nConnected the app to a Supabase backend for the 3D asset library (asset records, storage and thumbnail paths)\nMapped the data to Codable models and persisted user designs locally with SwiftData"
       },
       "impact": {
-        "id": "Dirilis di *App Store*",
-        "en": "Released on the *App Store*"
+        "id": "Pembeli bisa melihat cincin rancangannya di model tangan sebelum memesan, jadi lebih yakin memutuskan desain dan ukurannya\nPengrajin menerima lembar pesanan yang jelas, sehingga risiko salah paham soal desain dan ukuran lebih kecil\nMembawa inspirasi dari kerajinan perak Celuk ke pengalaman digital, supaya karya pengrajin lokal makin dikenal\nDirilis di *App Store*",
+        "en": "Buyers can see their ring on a hand model before ordering, so they can settle on a design and size with more confidence\nJewelers receive a clear order sheet, which lowers the risk of misunderstanding the design or size\nBrings inspiration from Celuk silverware into a digital experience, so more people get to know the work of local artisans\nReleased on the *App Store*"
       },
       "images": [
         "1.jpg",
@@ -558,8 +558,8 @@
         "en": "Built real-time hand pose and gesture recognition with Vision and Core ML\nTrained and tested the gesture model with Create ML\nIntegrated Apple Music through MusicKit: play/pause, next, previous, and volume\nBuilt interactive onboarding with TipKit so users learn the gestures quickly\nUsed Swift Concurrency to keep gesture responses fast and smooth"
       },
       "impact": {
-        "id": "Musik bisa dikontrol sepenuhnya tanpa menyentuh layar\nSemua pemrosesan ML berjalan on-device, cepat dan menjaga privasi\nPengalaman end-to-end membawa ML ke produk iOS yang berpusat pada pengguna",
-        "en": "Music can be controlled completely hands-free\nAll ML runs on-device: fast and privacy-friendly\nAn end-to-end example of bringing ML into a user-centered iOS product"
+        "id": "Orang yang sedang memasak, berolahraga, atau tangannya kotor tetap bisa mengatur musik tanpa berhenti atau menyentuh layar\nPengguna baru cepat paham gesturnya lewat onboarding interaktif, tanpa perlu membaca panduan panjang\nSemua pemrosesan ML berjalan di perangkat, jadi responsnya cepat dan privasi pengguna terjaga",
+        "en": "People who are cooking, working out, or have messy hands can still control their music without stopping or touching the screen\nNew users pick up the gestures quickly through interactive onboarding, with no long guide to read\nAll ML processing runs on the device, so it responds fast and keeps users' privacy"
       },
       "images": [
         "1.png",
@@ -624,8 +624,8 @@
         "en": "Collected, validated, and annotated data for multilingual LLM training\nCurated Balinese-language data for linguistic accuracy and cultural relevance\nTranslated benchmark datasets and created contextual Q&A pairs\nManually evaluated model outputs for benchmarking\nSupported the Dira Voice project for regional-language voice AI"
       },
       "impact": {
-        "id": "Membantu LLM Indonesia memahami bahasa Bali dengan lebih akurat\nDataset benchmark multibahasa untuk mengukur kualitas model\nBerkontribusi pada AI open-source yang relevan untuk pengguna Indonesia",
-        "en": "Helped an Indonesian LLM understand Balinese more accurately\nMultilingual benchmark datasets to measure model quality\nContributed to open-source AI that's relevant for Indonesian users"
+        "id": "Penutur bahasa Bali jadi lebih terwakili di teknologi AI, sehingga AI bisa memahami bahasa dan budayanya dengan lebih akurat\nBahasa daerah ikut hadir di teknologi yang dipakai generasi berikutnya, bukan hanya di buku\nDataset benchmark dan evaluasi manual membantu tim tahu bagian mana dari model yang perlu diperbaiki\nKarena open-source, modelnya bisa dimanfaatkan developer dan peneliti lain di Indonesia",
+        "en": "Balinese speakers are better represented in AI, so it can understand their language and culture more accurately\nRegional languages get a place in the technology the next generation uses, not only in books\nBenchmark datasets and manual evaluation help the team see which parts of the model need work\nBecause it is open-source, other developers and researchers in Indonesia can build on it"
       },
       "images": [
         "1.jpg",
@@ -690,8 +690,8 @@
         "en": "Led the team as Project Manager & Team Leader, from planning to the final presentation\nDesigned the wound image classification model using Transfer Learning with MobileNetV2\nHandled preprocessing, feature engineering, training, and model evaluation\nOptimized the model to be lightweight and ready for the mobile app"
       },
       "impact": {
-        "id": "*Best 50* Capstone dari 600+ proyek\nLulus Bangkit dengan predikat *Distinction*, 10% teratas Machine Learning Path\nModel ML end-to-end yang di-deploy ke aplikasi mobile",
-        "en": "*Best 50* Capstone out of 600+ projects\nGraduated Bangkit with *Distinction*, top 10% of the Machine Learning Path\nAn end-to-end ML model deployed to a mobile app"
+        "id": "Pasien dan keluarga bisa memantau perkembangan luka lewat foto, jadi lebih mudah memutuskan kapan perlu ke tenaga medis\nPenilaian awal bisa dilakukan dari rumah, sebagai pendamping pemeriksaan tenaga medis\nModelnya cukup ringan untuk aplikasi mobile, jadi bisa dipakai lewat ponsel sehari-hari\n*Best 50* Capstone dari 600+ proyek\nLulus Bangkit dengan predikat *Distinction*, 10% teratas Machine Learning Path",
+        "en": "Patients and families can follow how a wound is healing through photos, making it easier to decide when to see a medical professional\nA first assessment can happen at home, alongside care from medical professionals\nThe model is light enough for a mobile app, so it works on an everyday phone\n*Best 50* Capstone out of 600+ projects\nGraduated from Bangkit with *Distinction*, top 10% of the Machine Learning Path"
       },
       "images": [
         "1.png",
@@ -760,8 +760,8 @@
         "en": "Led the team as Team Leader and developed the web app\nCleaned and processed the academic data, then ran EDA\nBuilt interactive statistical visualizations with Plotly\nApplied K-Means Clustering for segmentation\nBuilt the end-to-end analytics & recommendation platform with Streamlit"
       },
       "impact": {
-        "id": "Masuk *Top 5 Best Teams*\nData akademik mentah menjadi dashboard dan rekomendasi yang mudah dipahami\nSegmentasi K-Means membantu melihat pola antar kelompok",
-        "en": "Recognized among the *Top 5 Best Teams*\nRaw academic data turned into an easy-to-read dashboard and recommendations\nK-Means segmentation reveals patterns across groups"
+        "id": "Pengelola fakultas bisa membaca kondisi akademik dengan cepat dan mengambil keputusan berdasarkan data, bukan perkiraan\nSegmentasi K-Means memperlihatkan kelompok dengan pola serupa, jadi tindak lanjutnya bisa disesuaikan\nRekomendasi dari hasil analisis memberi titik awal yang jelas untuk menentukan langkah berikutnya\nMasuk *Top 5 Best Teams*",
+        "en": "Faculty managers can read the academic picture quickly and make decisions based on data instead of guesswork\nK-Means segmentation shows which groups share similar patterns, so follow-up can be tailored to each one\nRecommendations drawn from the analysis give a clear starting point for deciding what to do next\nRecognized among the *Top 5 Best Teams*"
       },
       "images": [
         "1.png",
@@ -827,8 +827,8 @@
         "en": "Collected and preprocessed digital bank user reviews\nPrepared word representations using GloVe word embeddings\nBuilt and trained a Bi-LSTM model for sentiment classification\nEvaluated model performance and analyzed the results"
       },
       "impact": {
-        "id": "Model deep learning untuk membaca sentimen ulasan secara otomatis\nInsight tentang apa yang disukai dan dikeluhkan pengguna bank digital",
-        "en": "A deep learning model that reads review sentiment automatically\nInsight into what digital bank users like and complain about"
+        "id": "Bank digital bisa tahu apa yang disukai dan dikeluhkan pengguna tanpa membaca ulasan satu per satu\nTim produk punya dasar untuk memutuskan perbaikan mana yang didahulukan\nKeluhan pengguna lebih cepat terlihat, jadi bisa lebih cepat ditanggapi",
+        "en": "Digital banks can learn what users like and complain about without reading reviews one by one\nProduct teams have a basis for deciding which improvements come first\nUser complaints surface sooner, so they can be addressed sooner"
       },
       "images": [
         "1.png",
@@ -896,8 +896,8 @@
         "en": "Cleaned and prepared the data with Pandas and NumPy\nRan EDA to find sales trends and customer behavior\nApplied RFM (Recency, Frequency, Monetary) analysis to segment customers\nBuilt an interactive dashboard with Streamlit, Matplotlib, and Seaborn"
       },
       "impact": {
-        "id": "Mengidentifikasi pelanggan bernilai tinggi lewat analisis RFM\nDashboard interaktif yang membuat insight mudah dieksplorasi",
-        "en": "Identified high-value customers through RFM analysis\nAn interactive dashboard that makes the insights easy to explore"
+        "id": "Bisnis bisa mengenali pelanggan paling bernilai dan memutuskan pendekatan yang tepat untuk tiap kelompok\nTren penjualan mudah dilihat, jadi rencana berikutnya punya dasar data\nLewat dashboard interaktif, tim nonteknis bisa mencari jawabannya sendiri",
+        "en": "Businesses can recognize their most valuable customers and decide on the right approach for each group\nSales trends are easy to see, so the next plan is backed by data\nWith the interactive dashboard, non-technical teams can find answers on their own"
       },
       "images": [
         "1.png",
@@ -961,8 +961,8 @@
         "en": "Integrated YOLOv8 model outputs for tomato detection and classification\nConnected the system to IoT devices and a webcam for image capture\nBuilt the web interface that shows detection results from the live camera feed"
       },
       "impact": {
-        "id": "Klasifikasi tomat secara real-time dari kamera\nMenggabungkan computer vision, IoT, dan web dalam satu sistem untuk pertanian",
-        "en": "Real-time tomato classification from a camera feed\nCombines computer vision, IoT, and web in one system for agriculture"
+        "id": "Petani bisa memilah tomat langsung dari kamera, jadi lebih cepat menentukan penanganan untuk hasil panennya\nKlasifikasi otomatis mengurangi risiko salah pilah dibanding pengecekan manual satu per satu\nHasil deteksi tampil di web, jadi kondisi tomat lebih mudah dipantau",
+        "en": "Farmers can sort tomatoes straight from a camera, so they can decide sooner how to handle their harvest\nAutomatic classification lowers the risk of sorting mistakes compared with checking by hand, one by one\nDetection results appear on the web, so the tomatoes are easier to monitor"
       },
       "images": [
         "1.png",
@@ -1024,8 +1024,8 @@
         "en": "Led the team as Team Leader\nBuilt the data-driven app with Streamlit and Python\nDesigned data visualizations that deliver insights and strengthen the app's interface"
       },
       "impact": {
-        "id": "*Juara 2* SICKATHON 2023\nAplikasi data yang menyajikan insight dengan jelas",
-        "en": "*2nd place* at SICKATHON 2023\nA data app that presents insights clearly"
+        "id": "Data yang rumit jadi mudah dipahami lewat visualisasi, sehingga orang bisa mengambil kesimpulan tanpa mengolah datanya sendiri\nIdenya selesai menjadi aplikasi yang bisa langsung dicoba, dalam waktu lomba yang terbatas\n*Juara 2* SICKATHON 2023",
+        "en": "Complex data becomes easy to understand through visualization, so people can draw conclusions without processing it themselves\nThe idea became a working app people could try, within a limited competition timeframe\n*2nd place* at SICKATHON 2023"
       },
       "images": [
         "1.png",
@@ -1085,8 +1085,8 @@
         "en": "Preprocessed text and built word representations with Word2Vec\nTrained an SVM model to classify positive and negative sentiment\nBuilt an app to try the classifier on new text"
       },
       "impact": {
-        "id": "Teks bisa diklasifikasikan sentimennya secara otomatis",
-        "en": "Text sentiment can be classified automatically"
+        "id": "Kecenderungan opini dalam jumlah besar bisa diketahui dengan cepat, tanpa memeriksa teks satu per satu\nSiapa pun bisa langsung mencoba: ketik teksnya, lalu lihat sentimennya positif atau negatif\nMenjadi pembanding yang kuat sebelum memutuskan apakah perlu model deep learning yang lebih kompleks",
+        "en": "The overall tone of a large set of opinions can be seen quickly, without checking texts one by one\nAnyone can try it: type some text and see whether the sentiment is positive or negative\nA strong baseline before deciding whether a more complex deep learning model is needed"
       },
       "images": [
         "1.png",
@@ -1150,8 +1150,8 @@
         "en": "Built the web app with HTML and JavaScript\nCreated checks for image alt text and heading structure\nPresented the findings so developers know what to fix"
       },
       "impact": {
-        "id": "Pengecekan aksesibilitas dasar jadi lebih cepat\nMembantu QA dan SEO sebelum halaman dirilis",
-        "en": "Faster basic accessibility checks\nSupports QA and SEO before a page goes live"
+        "id": "Developer langsung tahu gambar dan heading mana yang harus diperbaiki sebelum halaman dirilis\nPengguna pembaca layar terbantu, karena teks alt yang hilang dan heading yang berantakan ketahuan lebih awal\nTim QA menghemat waktu karena tidak perlu memeriksa elemen satu per satu, dan halamannya lebih siap untuk SEO",
+        "en": "Developers know right away which images and headings to fix before a page goes live\nScreen reader users benefit, because missing alt text and messy headings are caught early\nQA teams save time by not checking elements one by one, and pages are better prepared for SEO"
       },
       "images": [
         "1.jpg",
@@ -1211,8 +1211,8 @@
         "en": "The Grey Scale (tgsleadership.com): functional, exploratory, and regression testing on a Laravel app for assessing leadership skills\nSamurai Recruitment (samurairekrutmen.id): test cases for job search, user interactions, and admin features\nSolid Surf House (solidsurfhouse.com): navigation, content, form, and responsive testing across screen sizes\nApindo (apindo.or.id): manual and exploratory testing of functionality, navigation, forms, and UI consistency\nDocumented bugs with reproduction steps and expected vs. actual results, then verified fixes with the developers"
       },
       "impact": {
-        "id": "4 website klien diuji dan dirilis",
-        "en": "4 client websites tested and released"
+        "id": "Klien dan pengunjung mendapat website yang berjalan sesuai harapan, karena masalahnya ditemukan sebelum rilis\nDeveloper bisa langsung memperbaiki bug, karena tiap laporan berisi langkah reproduksi yang jelas\nPengujian di berbagai peran, perangkat, dan browser membantu lebih banyak orang memakai situsnya dengan lancar\n*4 website klien* diuji dan dirilis",
+        "en": "Clients and visitors get websites that work as expected, because issues are found before release\nDevelopers can fix bugs right away, because every report includes clear steps to reproduce\nTesting across roles, devices and browsers helps more people use the sites smoothly\n*4 client websites* tested and released"
       },
       "images": [
         "1.jpg",
@@ -1270,8 +1270,8 @@
         "en": "Built the web app with Laravel and MySQL\nCreated the workflow for managing and validating letter reports"
       },
       "impact": {
-        "id": "Proses pelaporan surat yang lebih terstruktur dan mudah divalidasi",
-        "en": "A more structured, easier-to-validate letter reporting process"
+        "id": "Petugas bisa mengelola dan memvalidasi laporan surat di satu tempat, jadi laporan tidak mudah tercecer\nAlur validasi yang jelas membantu petugas memutuskan laporan mana yang sudah benar dan mana yang perlu diperbaiki\nData laporan lebih rapi dan lebih bisa dipercaya saat dibutuhkan kembali",
+        "en": "Staff can manage and validate letter reports in one place, so reports are less likely to get lost\nA clear validation flow helps staff decide which reports are correct and which need fixing\nReport data is tidier and more reliable when it is needed again"
       },
       "images": [
         "1.png",

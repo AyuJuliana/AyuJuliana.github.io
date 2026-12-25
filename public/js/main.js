@@ -400,7 +400,11 @@
 
   /* ---------- Proyek ---------- */
   const FIRST_PROJECTS = 6;
-  const metricOf = pr => String(tr(pr.impact) || '').split('\n').map(x => x.trim()).filter(Boolean)[0]?.replace(/\*/g, '') || '';
+  // Kartu proyek: baris pertama "impact" = dampak utama, baris pertama yang memuat *bintang* = hasil (angka/penghargaan)
+  function impactOf(pr) {
+    const [main = '', ...rest] = String(tr(pr.impact) || '').split('\n').map(x => x.trim()).filter(Boolean);
+    return [main, rest.find(x => x.includes('*')) || ''].map(x => x.replace(/\*/g, ''));
+  }
 
   function renderProjects(all) {
     const ordered = [...split(all).main, ...split(all).rest];
@@ -412,7 +416,7 @@
     if (!list.length) { ul.innerHTML = `<li class="empty">${esc(ui('projects_empty'))}</li>`; $('#filters').hidden = true; return; }
 
     ul.innerHTML = list.map(pr => {
-      const cat = tr(pr.category);
+      const cat = tr(pr.category), [impact, result] = impactOf(pr);
       return `
       <li class="project reveal" data-cat="${esc(cat)}" data-collab="${pr.collaboration ? 1 : 0}">
         <a class="pcard" href="${esc(projectHref(pr))}">
@@ -420,7 +424,8 @@
           <span class="pcard__body">
             <small>${esc([cat, pr.org, pr.year].filter(Boolean).join(' · '))}</small>
             <span class="pcard__title">${esc(pr.title)}</span>
-            <span class="pcard__text">${esc(metricOf(pr))}</span>
+            <span class="pcard__text">${esc(impact)}</span>
+            ${result ? `<span class="pcard__result">${esc(result)}</span>` : ''}
           </span>
         </a>
       </li>`;

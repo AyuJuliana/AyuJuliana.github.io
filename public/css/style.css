@@ -252,7 +252,8 @@ body.menu-open .menu { opacity: 1; visibility: visible; transition-delay: 0s; }
 .pcard__body { display: block; padding: 4px 30px 30px; }
 .pcard small { display: block; font-size: 13px; color: var(--muted); }
 .pcard__title { display: block; margin-top: 4px; font-size: clamp(1.25rem, 1.9vw, 1.5rem); font-weight: 600; line-height: 1.2; letter-spacing: -.022em; text-wrap: balance; }
-.pcard__text { display: block; margin-top: 6px; font-size: 15px; line-height: 1.42; color: var(--text); }
+.pcard__text { display: block; margin-top: 6px; font-size: 15px; line-height: 1.42; color: var(--text); text-wrap: pretty; }
+.pcard__result { display: block; margin-top: 10px; font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--link); }
 
 /* ---------- Preview perangkat (js/mockup.js) ---------- */
 .mock { position: relative; display: block; width: 100%; height: 100%; container-type: inline-size; }
@@ -515,6 +516,8 @@ body.menu-open .menu { opacity: 1; visibility: visible; transition-delay: 0s; }
 .pj h2 { margin: 0; font-size: 1.5rem; line-height: 1.2; letter-spacing: -.022em; }
 .pj__sec p { margin: 0 0 1em; color: var(--text); line-height: 1.55; }
 .pj__sec p:last-child { margin-bottom: 0; }
+.pj__sec .pj__key { margin-bottom: 20px; font-size: clamp(1.15rem, 1.8vw, 1.4rem); font-weight: 600; line-height: 1.4; letter-spacing: -.018em; color: var(--ink); text-wrap: pretty; }
+.pj__sec .pj__key:last-child { margin-bottom: 0; }
 .pj__list, .pj__steps { list-style: none; margin: 0; padding: 0; display: grid; color: var(--text); line-height: 1.55; }
 .pj__list { gap: 10px; }
 .pj__list li { position: relative; padding-left: 18px; }

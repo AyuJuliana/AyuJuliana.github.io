@@ -131,7 +131,7 @@
       model && section(ui('story_model') || 'How the model works', prose(model)),
       product.length && section(ui('story_product'), list(product)),
       contribution.length && section(ui('story_contribution'), list(contribution)),
-      impact.length && section(ui('story_impact'), list(impact)),
+      impact.length && section(ui('story_impact'), `<p class="pj__key">${rich(impact[0])}</p>${impact.length > 1 ? list(impact.slice(1)) : ''}`),
       learned.length && section(ui('story_learned'), list(learned))
     ].filter(Boolean).join('');
 
