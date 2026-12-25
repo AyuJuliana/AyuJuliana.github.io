@@ -32,7 +32,9 @@
     return d;
   };
 
-  fetch('data/portfolio.json', { cache: 'no-cache' }).then(r => r.json()).then(json => {
+  // Saat dipublikasikan, alamat datanya membawa versi dan sudah dimuat lebih awal (scripts/speed_pages.py)
+  const jsonUrl = document.documentElement.dataset.json;
+  (jsonUrl ? fetch(jsonUrl) : fetch('data/portfolio.json', { cache: 'no-cache' })).then(r => r.json()).then(json => {
     data = withPhotos(json);
     applyTheme(data.settings || {});
     const codes = (data.settings?.languages || []).map(l => l.code);

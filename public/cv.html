@@ -4,8 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CV</title>
-  <link rel="icon" type="image/png" href="images/favicon.png?v=1">
-  <link rel="apple-touch-icon" href="images/favicon.png?v=1">
+  <meta name="apple-mobile-web-app-title" content="Ayu Juliana">
+  <meta name="theme-color" content="#0c0812">
+  <link rel="icon" type="image/png" sizes="96x96" href="images/app/tab.png">
+  <link rel="apple-touch-icon" href="images/app/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <!-- Tampilan saat link dibagikan (WhatsApp, LinkedIn, dan lainnya). Alamat gambarnya harus lengkap. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ayu Juliana">
+  <meta property="og:title" content="CV — Ni Komang Ayu Juliana">
+  <meta property="og:description" content="Machine Learning Engineer &amp; Data Scientist.">
+  <meta property="og:url" content="https://ayujuliana.github.io/cv.html">
+  <meta property="og:image" content="https://ayujuliana.github.io/images/app/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Memoji of Ayu Juliana making a finger heart, next to the name and role">
+  <meta name="twitter:card" content="summary_large_image">
+  <script defer src="js/tab-icon.js?v=20261225b"></script>
   <style>
     :root { --ink: #111; --muted: #444; --bg: #0c0812; }
     * { box-sizing: border-box; }
@@ -50,7 +65,8 @@
     .lines p { margin: 1px 0; text-align: left; }
     .empty { color: var(--muted); text-align: center; padding: 40px; }
 
-    @media (max-width: 640px) {
+    @media screen and (max-width: 640px) {
+      p, li { text-align: left; }
       .page { padding: 20px 16px; min-height: 0; }
       .row { flex-direction: column; gap: 0; }
     }

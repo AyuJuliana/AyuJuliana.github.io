@@ -38,6 +38,10 @@ jobs:
           python3 -m venv .venv
           .venv/bin/pip install --quiet pillow
           .venv/bin/python scripts/optimize_images.py _site
+      # Tanam data beranda di halaman dan muat foto pertama lebih awal.
+      - name: Percepat halaman
+        continue-on-error: true
+        run: python3 scripts/speed_pages.py _site "$GITHUB_SHA"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -21,6 +21,7 @@
     "sections": {
       "marquee": false,
       "about": true,
+      "motivation": true,
       "work": true,
       "experience": true,
       "organizations": true,
@@ -128,7 +129,10 @@
       "toy_hint": "Ketuk, tarik, atau lempar fotoku",
       "toy_done": "Semua keahlianku terkumpul! 🎉",
       "cert_group_cert": "Sertifikat",
-      "cert_group_award": "Penghargaan"
+      "cert_group_award": "Penghargaan",
+      "motivation_title": "Motivasi saya",
+      "motivation_label": "Maju tanpa lupa asal",
+      "motivation_projects": "Proyek yang terkait"
     },
     "en": {
       "nav_about": "About",
@@ -226,7 +230,10 @@
       "toy_hint": "Tap, drag, or throw my photo",
       "toy_done": "You collected all my skills! 🎉",
       "cert_group_cert": "Certificates",
-      "cert_group_award": "Awards"
+      "cert_group_award": "Awards",
+      "motivation_title": "What drives me",
+      "motivation_label": "Growing from our roots",
+      "motivation_projects": "Related projects"
     }
   },
   "profile": {
@@ -303,6 +310,79 @@
     "icon": "profile-icon.jpg",
     "icon2": "favicon.png",
     "tabName": "Ayu Juliana"
+  },
+  "motivation": {
+    "statement": {
+      "id": "Saya ingin teknologi jadi *jembatan* antara masa lalu, masa kini, dan *masa depan*.",
+      "en": "I want technology to be a *bridge* between the past, the present, and the *future*."
+    },
+    "points": [
+      {
+        "title": {
+          "id": "Tetap jadi diri kita",
+          "en": "Still ourselves"
+        },
+        "text": {
+          "id": "Digitalisasi tidak perlu mengubah siapa kita atau menggantikan nilai di balik budaya kita. Saya ingin teknologi memudahkan hidup, sambil membantu kita menjaga tradisi dan pengetahuan yang sudah ada.",
+          "en": "Going digital shouldn't change who we are or replace the values behind our culture. I want technology to make life easier while helping us look after the traditions and knowledge we already have."
+        }
+      },
+      {
+        "title": {
+          "id": "Untuk generasi berikutnya",
+          "en": "For the next generation"
+        },
+        "text": {
+          "id": "Saya ingin mereka masih bisa merasakan dan memahami bagaimana orang dulu hidup, berkarya, dan saling terhubung. Semoga dari situ mereka terinspirasi untuk melanjutkannya dengan cara mereka sendiri.",
+          "en": "I want them to still experience and understand how people used to live, create, and connect. Hopefully that inspires them to carry it on in their own way."
+        }
+      },
+      {
+        "title": {
+          "id": "Belajar dari masa lalu",
+          "en": "Learning from the past"
+        },
+        "text": {
+          "id": "Membangun masa depan yang lebih baik bukan berarti meninggalkan masa lalu. Kita bisa belajar dan mengambil inspirasi darinya, tanpa membiarkannya menahan kita untuk berkembang.",
+          "en": "Building a better future doesn't mean leaving the past behind. We can learn from it and let it guide us, without letting it hold us back from growing."
+        }
+      }
+    ],
+    "projects": [
+      {
+        "id": "p-kilau",
+        "label": {
+          "id": "Kerajinan",
+          "en": "Craft"
+        },
+        "text": {
+          "id": "Terinspirasi dari kerajinan perak Celuk, karya pengrajin perhiasan lokal di Bali. Lewat Kilau, orang bisa merancang cincin dalam 3D, lalu desainnya jadi lembar pesanan yang jelas untuk pengrajin.",
+          "en": "Inspired by Celuk silverware, made by local jewelry artisans in Bali. With Kilau, people can design a ring in 3D and turn it into a clear order sheet for the jeweler."
+        }
+      },
+      {
+        "id": "p-sahabat",
+        "label": {
+          "id": "Bahasa",
+          "en": "Language"
+        },
+        "text": {
+          "id": "Bahasa daerah menyimpan cerita dan cara pandang kita. Di proyek ini saya ikut mengurasi data bahasa Bali supaya AI lebih memahami bahasa dan budayanya.",
+          "en": "Regional languages hold our stories and the way we see the world. Here I helped curate Balinese-language data so AI can better understand the language and its culture."
+        }
+      },
+      {
+        "id": "p-terraloka",
+        "label": {
+          "id": "Pertanian",
+          "en": "Farming"
+        },
+        "text": {
+          "id": "Merawat tanah sudah jadi bagian dari bertani sejak dulu. Terraloka memudahkannya: kehidupan di dalam tanah bisa dicek langsung di lahan, dalam hitungan menit.",
+          "en": "Caring for the soil has always been part of farming. Terraloka makes it easier: you can check the life in the soil right in the field, in minutes."
+        }
+      }
+    ]
   },
   "projects": [
     {

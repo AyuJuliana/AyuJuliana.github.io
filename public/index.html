@@ -3,15 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Ayu Juliana</title>
-  <meta name="description" content="Portfolio — projects, experience, certifications, and contact.">
+  <title>Ayu Juliana — Machine Learning Engineer &amp; Data Scientist</title>
+  <meta name="description" content="Portfolio of Ni Komang Ayu Juliana: machine learning, data science and iOS projects, experience, certifications and publications.">
   <meta name="theme-color" content="#0c0812">
-  <link rel="icon" type="image/png" href="images/favicon.png?v=1">
-  <link rel="apple-touch-icon" href="images/favicon.png?v=1">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="css/style.css?v=20261225a">
+  <meta name="apple-mobile-web-app-title" content="Ayu Juliana">
+  <link rel="icon" type="image/png" sizes="96x96" href="images/app/tab.png">
+  <link rel="apple-touch-icon" href="images/app/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="canonical" href="https://ayujuliana.github.io/">
+  <!-- Tampilan saat link dibagikan (WhatsApp, LinkedIn, dan lainnya). Alamat gambarnya harus lengkap. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ayu Juliana">
+  <meta property="og:title" content="Ayu Juliana — Machine Learning Engineer &amp; Data Scientist">
+  <meta property="og:description" content="Portfolio of Ni Komang Ayu Juliana: machine learning, data science and iOS projects, experience, certifications and publications.">
+  <meta property="og:url" content="https://ayujuliana.github.io/">
+  <meta property="og:image" content="https://ayujuliana.github.io/images/app/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Memoji of Ayu Juliana making a finger heart, next to the name and role">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="css/style.css?v=20261225b">
+  <script defer src="js/mockup.js?v=20261225b"></script>
+  <script defer src="js/toy.js?v=20261225b"></script>
+  <script defer src="js/main.js?v=20261225b"></script>
+  <script defer src="js/motion.js?v=20261225b"></script>
+  <script defer src="js/tab-icon.js?v=20261225b"></script>
+  <!-- Browser yang mendukung membuka halaman proyek lebih dulu saat linknya disentuh -->
+  <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/project.html*"},"eagerness":"conservative"}]}</script>
 </head>
 <body>
   <a class="skip" href="#about">Skip to content</a>
@@ -76,6 +94,12 @@
         <figure class="about__photo reveal" id="avatar"></figure>
       </div>
       <div class="about__stats" id="stats"></div>
+    </section>
+
+    <!-- MOTIVASI -->
+    <section class="section section--grey" id="motivation">
+      <h2 class="section__title reveal"><span data-i18n="motivation_title"></span>. <span class="sub"><span data-i18n="motivation_label"></span>.</span></h2>
+      <div id="motivationBody"></div>
     </section>
 
     <!-- KARYA -->
@@ -161,10 +185,5 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <script src="js/mockup.js?v=20261225a"></script>
-  <script src="js/toy.js?v=20261225a"></script>
-  <script src="js/main.js?v=20261225a"></script>
-  <script src="js/motion.js?v=20261225a"></script>
 </body>
 </html>

@@ -83,13 +83,21 @@
     return d;
   };
 
-  fetch('data/portfolio.json', { cache: 'no-cache' }).then(r => r.json()).then(json => {
+  // Saat dipublikasikan, data beranda sudah tertanam di halaman (scripts/speed_pages.py)
+  const inline = $('#portfolioData');
+  const source = inline ? Promise.resolve(JSON.parse(inline.textContent))
+    : fetch('data/portfolio.json', { cache: 'no-cache' }).then(r => r.json());
+  source.then(json => {
     data = withPhotos(json);
     applyTheme(data.settings || {});
     lang = pickLang();
     role = pickRole();
     render();
   }).catch(err => console.error(err)).finally(() => document.body.classList.add('is-ready'));
+
+  // Setelah beranda selesai, siapkan data halaman proyek supaya terbuka lebih cepat
+  const jsonUrl = document.documentElement.dataset.json;
+  if (jsonUrl) addEventListener('load', () => setTimeout(() => fetch(jsonUrl, { priority: 'low' }).catch(() => {}), 1500));
 
   function pickLang() {
     const codes = (data.settings?.languages || []).map(l => l.code);
@@ -173,6 +181,7 @@
     renderRoleSwitch();
     renderHero(p);
     renderAbout(p);
+    renderMotivation(data.motivation, shown('motivation'));
     renderProjects(data.projects || []);
     renderExperience(shown);
     renderCerts(data.certifications || []);
@@ -229,8 +238,8 @@
     const faces = [face, back].filter(Boolean).join('|');
     if (av.dataset.faces !== faces) {   // ganti bahasa tidak mengulang animasi
       av.dataset.faces = faces;
-      $('.hero__flip', av).innerHTML = (face ? `<img src="${esc(face)}" alt="${esc(p.name || '')}" draggable="false">` : '')
-        + (back ? `<img class="hero__back" src="${esc(back)}" alt="" aria-hidden="true" draggable="false">` : '');
+      $('.hero__flip', av).innerHTML = (face ? `<img ${window.photoAttrs(face, 'full')} alt="${esc(p.name || '')}" fetchpriority="high" draggable="false">` : '')
+        + (back ? `<img class="hero__back" ${window.photoAttrs(back, 'full')} alt="" aria-hidden="true" fetchpriority="low" draggable="false">` : '');
     }
     // Keahlian yang keluar saat dimainkan: 3 teratas dari tiap kelompok, tanpa kelompok bahasa
     const groups = new Map();
@@ -335,13 +344,36 @@
     av.classList.toggle('is-cutout', !p.aboutPhoto && Boolean(p.cutout));
     av.classList.toggle('is-memoji', memoji);
     av.innerHTML = aboutImg
-      ? `<img src="${esc(aboutImg)}" alt="${esc(p.name || '')}" loading="lazy">${memoji ? MEMOJI_SVG : ''}`
+      ? `<img ${window.photoAttrs(aboutImg, 'full')} alt="${esc(p.name || '')}" loading="lazy">${memoji ? MEMOJI_SVG : ''}`
       : `<span class="ph-initial">${esc((p.heroName || p.name || 'P').charAt(0))}</span>`;
     if (memoji) tintLids(av);
     pauseMemoji();
 
     $('#stats').innerHTML = (p.stats || []).map(s =>
       `<div class="stat reveal"><b>${esc(s.value)}</b><span>${esc(tr(s.label))}</span></div>`).join('');
+  }
+
+  /* ---------- Motivasi: satu kalimat besar, tiga alasan, dan proyek yang terkait ---------- */
+  function renderMotivation(m, on) {
+    $('#motivation').hidden = !on || !m;
+    if (!m) return;
+    const cards = (m.projects || []).map(x => {
+      const pr = (data.projects || []).find(p => p.id === x.id);
+      return pr ? `
+        <a class="mot__card reveal" href="${esc(projectHref(pr))}">
+          ${window.mockup(pr)}
+          <span class="mot__body">
+            <small>${esc(tr(x.label))}</small>
+            <b>${esc(pr.title)} <i aria-hidden="true">›</i></b>
+            <span>${esc(tr(x.text))}</span>
+          </span>
+        </a>` : '';
+    }).join('');
+    $('#motivationBody').innerHTML = `
+      <p class="mot__statement reveal">${esc(tr(m.statement)).replace(/\*([^*]+)\*/g, '<b>$1</b>')}</p>
+      <div class="mot__points">${(m.points || []).map(x =>
+        `<div class="reveal"><h3>${esc(tr(x.title))}</h3><p>${esc(tr(x.text))}</p></div>`).join('')}</div>
+      ${cards ? `<h3 class="mot__head reveal">${esc(ui('motivation_projects'))}</h3><div class="mot__projects">${cards}</div>` : ''}`;
   }
 
   /* ---------- Tombol "Tampilkan N lainnya" ---------- */
@@ -481,7 +513,7 @@
 
   // Logo organisasi (atau singkatannya kalau belum ada file logo)
   function orgLogo(o) {
-    if (o.logo) return `<span class="org__logo"><img src="${esc(o.logo)}" alt="${esc(o.company || '')}" loading="lazy"></span>`;
+    if (o.logo) return `<span class="org__logo"><img ${window.photoAttrs(o.logo, 'thumb')} alt="${esc(o.company || '')}" loading="lazy"></span>`;
     const name = String(o.company || '').split('—')[0];
     const abbr = o.short || name.split(/\s+/).filter(w => /^[A-Z]/.test(w)).map(w => w[0]).join('').slice(0, 4);
     return abbr ? `<span class="org__logo org__logo--text">${esc(abbr)}</span>` : '';

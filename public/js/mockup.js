@@ -27,7 +27,7 @@
      Di laptop, atau kalau versi ringannya tidak ada, foto asli yang dipakai. */
   const light = document.documentElement.dataset.img === 'opt';
   window.photoAttrs = (src, size) => {
-    const ok = light && /^images\/(projects|organizations|experiences)\/.+\.(jpe?g|png|webp)$/i.test(src);
+    const ok = light && /^images\/((projects|organizations|experiences|education)\/.+|[^/]+)\.(jpe?g|png|webp)$/i.test(src);
     return ok
       ? `src="${esc(src.replace(/[^/]+$/, f => `${size}/${f}.webp`))}" data-orig="${esc(src)}" decoding="async"`
       : `src="${esc(src)}" decoding="async"`;

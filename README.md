@@ -54,6 +54,11 @@ portfolio/
 ├── index.html                 Cadangan: mengarahkan ke folder public/ kalau
 │                              Pages memakai mode "Deploy from a branch"
 ├── .github/workflows/pages.yml  Otomatis publikasi ke GitHub Pages saat push
+├── scripts/                   Dijalankan otomatis saat publikasi supaya situs cepat:
+│   ├── optimize_images.py     membuat versi ringan semua foto
+│   └── speed_pages.py         menanam data beranda dan memberi versi css/js
+├── scripts/make_app_icons.py  Ikon tab, ikon layar HP, dan gambar pratinjau link dari memoji.
+│                              Jalankan sendiri kalau memoji, nama, atau jabatan berubah
 ├── .nojekyll                  Supaya GitHub tidak mengubah README jadi halaman
 └── README.md                  File ini
 ```
@@ -204,6 +209,7 @@ Semua di `public/data/portfolio.json`:
 
 - `"profile"`: nama, jabatan (`role`), jabatan yang bergantian di hero (`roles`), tagline, tentang saya (`about`), angka di About (`stats`), email, sosial media (`socials`; LinkedIn & GitHub juga tampil sebagai tombol ikon di samping tombol CV).
 - `"experiences"`, `"organizations"`, `"education"`, `"certifications"`, `"skills"`.
+- `"motivation"`: bagian "Motivasi saya": kalimat besar (`statement`, kata di antara `*bintang*` berwarna ungu), tiga alasan (`points`), dan kartu proyek yang terkait (`projects`: `id` proyek, `label`, dan `text` tentang kaitannya).
 - `"certifications"`: `"kind": "cert"` tampil di kelompok Sertifikat, `"kind": "award"` di kelompok Penghargaan (di bawahnya).
 - `"publications"`: jurnal/paper (`title`, `journal`, `volume`, `date`, `url`). `project` boleh diisi id proyek terkait, misalnya `"p-althead"`, supaya muncul tombol "Lihat proyek".
 - `"ui"`: teks tombol dan judul bagian, dalam bahasa Indonesia (`id`) dan Inggris (`en`).
