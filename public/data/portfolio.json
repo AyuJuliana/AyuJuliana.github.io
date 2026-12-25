@@ -62,9 +62,7 @@
       "edu_title": "Pendidikan",
       "present": "Sekarang",
       "cert_label": "Pencapaian",
-      "cert_title": "Sertifikasi & Penghargaan",
-      "cert_kind_cert": "Sertifikat",
-      "cert_kind_award": "Penghargaan",
+      "cert_title": "Sertifikasi, Penghargaan & Publikasi",
       "cert_view": "Lihat kredensial",
       "skills_label": "Keahlian",
       "contact_label": "Kontak",
@@ -123,7 +121,14 @@
       "story_product": "Produknya",
       "story_learned": "Yang saya pelajari",
       "story_process": "Proses berpikir",
-      "story_model": "Tentang modelnya"
+      "story_model": "Tentang modelnya",
+      "cert_group_pub": "Publikasi",
+      "pub_view": "Baca jurnal",
+      "toy_label": "Mainan foto: ketuk untuk membalik",
+      "toy_hint": "Ketuk, tarik, atau lempar fotoku",
+      "toy_done": "Semua keahlianku terkumpul! 🎉",
+      "cert_group_cert": "Sertifikat",
+      "cert_group_award": "Penghargaan"
     },
     "en": {
       "nav_about": "About",
@@ -155,9 +160,7 @@
       "edu_title": "Education",
       "present": "Present",
       "cert_label": "Achievements",
-      "cert_title": "Certifications & Awards",
-      "cert_kind_cert": "Certificate",
-      "cert_kind_award": "Award",
+      "cert_title": "Certifications, Awards & Publications",
       "cert_view": "View credential",
       "skills_label": "Skills",
       "contact_label": "Contact",
@@ -216,7 +219,14 @@
       "story_product": "The product",
       "story_learned": "What I learned",
       "story_process": "Thinking process",
-      "story_model": "How the model works"
+      "story_model": "How the model works",
+      "cert_group_pub": "Publications",
+      "pub_view": "Read paper",
+      "toy_label": "Photo toy: tap to flip",
+      "toy_hint": "Tap, drag, or throw my photo",
+      "toy_done": "You collected all my skills! 🎉",
+      "cert_group_cert": "Certificates",
+      "cert_group_award": "Awards"
     }
   },
   "profile": {
@@ -1525,6 +1535,35 @@
       "url": "https://drive.google.com/file/d/1fFXNe_QzswCfHncoLCAlcU0GtPf7tfMy/view?usp=sharing",
       "image": "",
       "roles": []
+    }
+  ],
+  "publications": [
+    {
+      "id": "pub-bilstm",
+      "title": "Pemanfaatan Bi-LSTM dan GloVe dengan SMOTE untuk Menganalisis Sentimen Pengguna Bank Digital",
+      "journal": "Jurnal Elektronik Ilmu Komputer Udayana",
+      "volume": "Vol. 14 No. 4",
+      "date": "2026-05",
+      "url": "https://ejournal2.unud.ac.id/index.php/jeliku/article/view/1925",
+      "project": "p-thesis"
+    },
+    {
+      "id": "pub-althead",
+      "title": "Implementasi Aplikasi AltHead Checker untuk Otomatisasi Pemeriksaan SEO pada Alt Tag Image dan Heading Tag",
+      "journal": "Jurnal Pengabdian Informatika",
+      "volume": "Vol. 4 No. 1",
+      "date": "2025-11",
+      "url": "https://ejournal1.unud.ac.id/index.php/jupita/article/view/1697",
+      "project": "p-althead"
+    },
+    {
+      "id": "pub-myim3",
+      "title": "Analisis Sentimen pada Ulasan Aplikasi myIM3 Menggunakan Multinomial Naive Bayes dengan TF-IDF",
+      "journal": "Jurnal Nasional Teknologi Informasi dan Aplikasinya",
+      "volume": "Vol. 2 No. 3",
+      "date": "2024-05",
+      "url": "https://ojs.unud.ac.id/index.php/jnatia/article/view/115818",
+      "project": ""
     }
   ],
   "skills": [

@@ -222,16 +222,21 @@
 
   /* ---------- Hero ---------- */
   function renderHero(p) {
-    // Foto berputar pelan ke memoji (aboutPhoto) lalu kembali lagi
+    // Depan = foto, belakang = memoji (aboutPhoto). Gerakannya ada di toy.js
     const face = p.icon2 || p.avatar, back = p.aboutPhoto, av = $('#heroAvatar');
     av.hidden = !face;
     av.classList.toggle('has-back', Boolean(back));
     const faces = [face, back].filter(Boolean).join('|');
     if (av.dataset.faces !== faces) {   // ganti bahasa tidak mengulang animasi
       av.dataset.faces = faces;
-      $('.hero__flip', av).innerHTML = (face ? `<img src="${esc(face)}" alt="${esc(p.name || '')}">` : '')
-        + (back ? `<img class="hero__back" src="${esc(back)}" alt="" aria-hidden="true">` : '');
+      $('.hero__flip', av).innerHTML = (face ? `<img src="${esc(face)}" alt="${esc(p.name || '')}" draggable="false">` : '')
+        + (back ? `<img class="hero__back" src="${esc(back)}" alt="" aria-hidden="true" draggable="false">` : '');
     }
+    // Keahlian yang keluar saat dimainkan: 3 teratas dari tiap kelompok, tanpa kelompok bahasa
+    const groups = new Map();
+    (data.skills || []).forEach(s => groups.set(tr(s.group), [...(groups.get(tr(s.group)) || []), tr(s.name)]));
+    av.setAttribute('aria-label', `${p.name || ''}. ${ui('toy_label')}`);
+    window.heroToy?.({ skills: [...groups].slice(0, 4).flatMap(([, names]) => names.slice(0, 3)), hint: ui('toy_hint'), done: ui('toy_done') });
     $('#heroSocials').innerHTML = (p.socials || []).filter(x => safeUrl(x.url) && ICONS[iconKey(x.label)]).map(x =>
       `<a href="${esc(x.url)}" target="_blank" rel="noopener" aria-label="${esc(x.label)}" title="${esc(x.label)}">${ICONS[iconKey(x.label)]}</a>`).join('');
     $('#heroCv').href = cvUrl();
@@ -583,24 +588,42 @@
     }).join('');
   }
 
-  /* ---------- Sertifikasi ---------- */
+  /* ---------- Sertifikat → penghargaan → publikasi ---------- */
   function renderCerts(all) {
-    const sec = data.settings?.sections || {};
-    $('#certifications').hidden = sec.certifications === false || !all.length;
+    const pubs = data.publications || [];
+    $('#certifications').hidden = data.settings?.sections?.certifications === false || !(all.length || pubs.length);
     const { main, rest } = split(all);
     const list = expanded.certs ? [...main, ...rest] : main;
     moreButton('certs', rest.length);
-    $('#certs').innerHTML = list.map((c, i) => {
-      const award = c.kind === 'award';
+
+    const card = c => {
       const url = safeUrl(c.url);
-      return `<article class="cert${award ? ' cert--award' : ''} reveal${i >= main.length ? ' is-other' : ''}">
-        <span class="cert__kind">${esc(ui(award ? 'cert_kind_award' : 'cert_kind_cert'))}</span>
+      return `<article class="cert${c.kind === 'award' ? ' cert--award' : ''} reveal${main.includes(c) ? '' : ' is-other'}">
+        <span class="cert__when">${esc(fmtMonth(c.date))}</span>
         ${c.image ? `<div class="cert__img"><img src="${esc(c.image)}" alt="" loading="lazy"></div>` : ''}
-        <h3>${esc(tr(c.name))}</h3>
-        <div class="cert__meta">${esc([c.issuer, fmtMonth(c.date)].filter(Boolean).join(' · '))}</div>
+        <h4>${esc(tr(c.name))}</h4>
+        <div class="cert__meta">${esc(c.issuer)}</div>
         ${url ? `<a class="cert__link" href="${esc(url)}" target="_blank" rel="noopener">${esc(ui('cert_view'))} ↗</a>` : ''}
       </article>`;
-    }).join('');
+    };
+    const paper = b => {
+      const url = safeUrl(b.url), pr = (data.projects || []).find(x => x.id === b.project);
+      return `<article class="pub reveal">
+        <span class="cert__when">${esc(fmtMonth(b.date))}</span>
+        <div>
+          <h4>${esc(tr(b.title))}</h4>
+          <div class="cert__meta">${esc([b.journal, b.volume].filter(Boolean).join(' · '))}</div>
+          <div class="pub__links">
+            ${url ? `<a class="cert__link" href="${esc(url)}" target="_blank" rel="noopener">${esc(ui('pub_view'))} ↗</a>` : ''}
+            ${pr ? `<a class="cert__link" href="${esc(projectHref(pr))}">${esc(ui('project_live'))} ›</a>` : ''}
+          </div>
+        </div>
+      </article>`;
+    };
+    const group = (key, cls, items) => items.length ? `<h3 class="certs__head reveal">${esc(ui(key))}</h3><div class="${cls}">${items.join('')}</div>` : '';
+    $('#certs').innerHTML = group('cert_group_cert', 'certs__grid', list.filter(c => c.kind !== 'award').map(card))
+      + group('cert_group_award', 'certs__grid', list.filter(c => c.kind === 'award').map(card))
+      + group('cert_group_pub', 'pubs', pubs.map(paper));
   }
 
   /* ---------- Keahlian + marquee ---------- */

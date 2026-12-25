@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="css/style.css?v=20261222c">
+  <link rel="stylesheet" href="css/style.css?v=20261225a">
 </head>
 <body>
   <a class="skip" href="#about">Skip to content</a>
@@ -44,7 +44,8 @@
   <main>
     <!-- HERO -->
     <section class="hero" id="top">
-      <div class="hero__avatar" id="heroAvatar" hidden><div class="hero__flip"></div></div>
+      <button class="hero__avatar" id="heroAvatar" type="button" hidden><span class="hero__flip"></span></button>
+      <p class="hero__hint" id="heroHint" aria-live="polite" hidden></p>
       <h1 class="hero__title" data-bind="heroName"></h1>
       <p class="hero__role" data-bind="role"></p>
       <p class="hero__tagline" data-bind="tagline"></p>
@@ -107,7 +108,7 @@
     <!-- SERTIFIKASI -->
     <section class="section" id="certifications">
       <h2 class="section__title reveal"><span data-i18n="cert_title"></span>. <span class="sub"><span data-i18n="cert_label"></span>.</span></h2>
-      <div class="certs__grid" id="certs"></div>
+      <div class="certs" id="certs"></div>
       <button class="more" type="button" data-more="certs" hidden></button>
     </section>
 
@@ -161,8 +162,9 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/mockup.js?v=20261222c"></script>
-  <script src="js/main.js?v=20261222c"></script>
-  <script src="js/motion.js?v=20261222c"></script>
+  <script src="js/mockup.js?v=20261225a"></script>
+  <script src="js/toy.js?v=20261225a"></script>
+  <script src="js/main.js?v=20261225a"></script>
+  <script src="js/motion.js?v=20261225a"></script>
 </body>
 </html>

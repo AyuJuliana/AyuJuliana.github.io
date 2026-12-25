@@ -204,6 +204,8 @@ Semua di `public/data/portfolio.json`:
 
 - `"profile"`: nama, jabatan (`role`), jabatan yang bergantian di hero (`roles`), tagline, tentang saya (`about`), angka di About (`stats`), email, sosial media (`socials`; LinkedIn & GitHub juga tampil sebagai tombol ikon di samping tombol CV).
 - `"experiences"`, `"organizations"`, `"education"`, `"certifications"`, `"skills"`.
+- `"certifications"`: `"kind": "cert"` tampil di kelompok Sertifikat, `"kind": "award"` di kelompok Penghargaan (di bawahnya).
+- `"publications"`: jurnal/paper (`title`, `journal`, `volume`, `date`, `url`). `project` boleh diisi id proyek terkait, misalnya `"p-althead"`, supaya muncul tombol "Lihat proyek".
 - `"ui"`: teks tombol dan judul bagian, dalam bahasa Indonesia (`id`) dan Inggris (`en`).
 
 Setelah mengedit JSON, pastikan tanda koma dan kutip tetap benar. Kalau situs tiba-tiba kosong, biasanya ada koma yang kurang atau berlebih. Cek di https://jsonlint.com.
