@@ -22,7 +22,25 @@
   const phone = (inner, cls = '') => `<div class="mf mf--phone ${cls}"><i class="mf__island"></i><div class="mf__screen">${inner}</div></div>`;
   // HP Android: bezel tipis + kamera punch-hole
   const android = (inner, cls = '', st = '') => `<div class="mf mf--phone mf--android ${cls}"${st ? ` style="${st}"` : ''}><i class="mf__punch"></i><div class="mf__screen">${inner}</div></div>`;
-  const img = src => `<img src="${esc(src)}" alt="" loading="lazy">`;
+
+  /* Foto versi ringan (dibuat saat publikasi oleh scripts/optimize_images.py).
+     Di laptop, atau kalau versi ringannya tidak ada, foto asli yang dipakai. */
+  const light = document.documentElement.dataset.img === 'opt';
+  window.photoAttrs = (src, size) => {
+    const ok = light && /^images\/(projects|organizations|experiences)\/.+\.(jpe?g|png|webp)$/i.test(src);
+    return ok
+      ? `src="${esc(src.replace(/[^/]+$/, f => `${size}/${f}.webp`))}" data-orig="${esc(src)}" decoding="async"`
+      : `src="${esc(src)}" decoding="async"`;
+  };
+  document.addEventListener('error', e => {
+    const im = e.target;
+    if (!(im instanceof HTMLImageElement) || !im.dataset.orig) return;
+    e.stopImmediatePropagation();
+    im.src = im.dataset.orig;
+    delete im.dataset.orig;
+  }, true);
+
+  const img = src => `<img ${window.photoAttrs(src, 'thumb')} alt="" loading="lazy">`;
 
   // Semua foto tampil di kartu: 1–3 foto pakai tata letak khusus, lebih dari itu dikipas (HP) / dijadikan kisi (web)
   const POS3 = n => n === 1 ? ['mf--a-solo'] : n === 2 ? ['mf--a-left mf--a-pair', 'mf--a-right mf--a-pair'] : ['mf--a-center', 'mf--a-left', 'mf--a-right'];

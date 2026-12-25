@@ -31,6 +31,13 @@ jobs:
           rm -rf _site/admin _site/uploads
           find _site -name .gitkeep -delete
           touch _site/.nojekyll
+      # Versi ringan dari foto. Kalau langkah ini gagal, situs tetap terbit memakai foto asli.
+      - name: Kecilkan foto
+        continue-on-error: true
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --quiet pillow
+          .venv/bin/python scripts/optimize_images.py _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

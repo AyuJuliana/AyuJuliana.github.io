@@ -222,9 +222,16 @@
 
   /* ---------- Hero ---------- */
   function renderHero(p) {
-    const face = p.icon2 || p.avatar, av = $('#heroAvatar');
+    // Foto berputar pelan ke memoji (aboutPhoto) lalu kembali lagi
+    const face = p.icon2 || p.avatar, back = p.aboutPhoto, av = $('#heroAvatar');
     av.hidden = !face;
-    if (face) av.src = face;
+    av.classList.toggle('has-back', Boolean(back));
+    const faces = [face, back].filter(Boolean).join('|');
+    if (av.dataset.faces !== faces) {   // ganti bahasa tidak mengulang animasi
+      av.dataset.faces = faces;
+      $('.hero__flip', av).innerHTML = (face ? `<img src="${esc(face)}" alt="${esc(p.name || '')}">` : '')
+        + (back ? `<img class="hero__back" src="${esc(back)}" alt="" aria-hidden="true">` : '');
+    }
     $('#heroSocials').innerHTML = (p.socials || []).filter(x => safeUrl(x.url) && ICONS[iconKey(x.label)]).map(x =>
       `<a href="${esc(x.url)}" target="_blank" rel="noopener" aria-label="${esc(x.label)}" title="${esc(x.label)}">${ICONS[iconKey(x.label)]}</a>`).join('');
     $('#heroCv').href = cvUrl();
@@ -295,6 +302,16 @@
     if (img.complete && img.naturalWidth) paint(); else img.addEventListener('load', paint, { once: true });
   }
 
+  // Animasi hanya jalan saat terlihat di layar
+  let memojiSeen = false;
+  function pauseMemoji() {
+    const svg = $('#avatar .memoji__fx');
+    $('#avatar').classList.toggle('is-paused', !memojiSeen);
+    if (svg) memojiSeen ? svg.unpauseAnimations() : svg.pauseAnimations();
+  }
+  new IntersectionObserver(([en]) => { memojiSeen = en.isIntersecting; pauseMemoji(); }).observe($('#avatar'));
+  new IntersectionObserver(([en]) => $('#heroAvatar').classList.toggle('is-paused', !en.isIntersecting)).observe($('#top'));
+
   function renderAbout(p) {
     // Ringkasan role (kalau diisi) menggantikan "Tentang saya"
     const text = (role && tr(role.summary)) || tr(p.about);
@@ -316,6 +333,7 @@
       ? `<img src="${esc(aboutImg)}" alt="${esc(p.name || '')}" loading="lazy">${memoji ? MEMOJI_SVG : ''}`
       : `<span class="ph-initial">${esc((p.heroName || p.name || 'P').charAt(0))}</span>`;
     if (memoji) tintLids(av);
+    pauseMemoji();
 
     $('#stats').innerHTML = (p.stats || []).map(s =>
       `<div class="stat reveal"><b>${esc(s.value)}</b><span>${esc(tr(s.label))}</span></div>`).join('');
@@ -453,7 +471,7 @@
     const photos = (o.images || []).filter(Boolean);
     if (!photos.length) return '';
     return `<div class="org__photos">${photos.map(src =>
-      `<span><img src="${esc(src)}" alt="${esc(o.company || '')}" loading="lazy"></span>`).join('')}</div>`;
+      `<span><img ${window.photoAttrs(src, 'thumb')} alt="${esc(o.company || '')}" loading="lazy"></span>`).join('')}</div>`;
   }
 
   // Logo organisasi (atau singkatannya kalau belum ada file logo)
@@ -479,7 +497,7 @@
     $('#orgModalBody').innerHTML = `
       ${photos.length ? `<div class="omodal__slider">
         <div class="omodal__media">${photos.map((x, k) =>
-          `<figure><img src="${esc(x.src)}" alt="${esc(tr(x.caption) || `${o.company || ''} ${k + 1}`)}">${tr(x.caption) ? `<figcaption>${esc(tr(x.caption))}</figcaption>` : ''}</figure>`).join('')}</div>
+          `<figure><img ${window.photoAttrs(x.src, 'full')} alt="${esc(tr(x.caption) || `${o.company || ''} ${k + 1}`)}">${tr(x.caption) ? `<figcaption>${esc(tr(x.caption))}</figcaption>` : ''}</figure>`).join('')}</div>
         ${photos.length > 1 ? `
         <button class="omodal__nav omodal__nav--prev" type="button" data-step="-1" aria-label="Previous photo">‹</button>
         <button class="omodal__nav omodal__nav--next" type="button" data-step="1" aria-label="Next photo">›</button>
@@ -719,7 +737,7 @@
   function initReveal() {
     const io = new IntersectionObserver(entries => {
       entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
-    }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+    }, { threshold: 0, rootMargin: '0px 0px 40px 0px' });
     $$('.reveal').forEach((el, i) => {
       el.style.transitionDelay = ((i % 4) * 0.05) + 's';
       io.observe(el);

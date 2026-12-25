@@ -66,6 +66,8 @@ File bertanda ★ adalah yang biasanya kamu ubah. Kamu **tidak perlu** menyentuh
 
 ## Mengganti foto profil
 
+> Foto bulat di paling atas memakai `"icon2"`, lalu berbalik ke memoji dari `"aboutPhoto"`. Keduanya nama file di `public/images/`, diatur di bagian `"profile"` pada `portfolio.json`.
+
 1. Siapkan foto baru. Hasil paling bagus: latar polos, badan terlihat sampai pinggang, ukuran minimal 1000 px.
 2. Simpan dengan nama **`ayu.png`** di `public/images/` (timpa yang lama).
 3. Foto di bagian About memakai versi **tanpa latar**: `ayu-cutout.png`. Buat versinya dengan salah satu cara:
@@ -84,7 +86,7 @@ Kalau kamu tidak punya versi tanpa latar, hapus baris `"cutout": "ayu-cutout.png
    Contoh: `public/images/projects/terraloka/1.png`
    - Nama folder = id proyek tanpa `p-` (proyek `p-terraloka` → folder `terraloka`).
    - Nama file **tanpa spasi**: `1.png`, `home.jpg`, `detail-screen.png`.
-   - Format `.jpg`, `.png`, atau `.webp`, sebaiknya di bawah 1 MB per foto.
+   - Format `.jpg`, `.png`, atau `.webp`. Ukuran besar tidak masalah: saat publikasi, GitHub otomatis membuat versi ringannya (`scripts/optimize_images.py`), foto asli tidak diubah.
 2. Buka `public/data/portfolio.json`, cari proyeknya (misalnya `"id": "p-terraloka"`), lalu isi `"images"`:
 
    ```json

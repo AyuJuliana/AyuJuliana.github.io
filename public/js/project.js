@@ -179,8 +179,8 @@
   }
   function gallery(pr, imgs) {
     const phone = pr.device === 'android', framed = pr.device === 'ios';
-    const shot = (src, k, cls, style = '') => `<button type="button" class="${cls}" data-shot="${k}"${style ? ` style="${style}"` : ''} aria-label="${esc(pr.title)} — ${k + 1}">${phone ? '<i class="pj__punch"></i>' : ''}<img src="${esc(src)}" alt="${esc(pr.title)} — ${k + 1}" loading="lazy"></button>`;
-    if (framed) return `<div class="pj__phones">${imgs.map((s, k) => `<button type="button" class="pj__shotp" data-shot="${k}" aria-label="${esc(pr.title)} — ${k + 1}"><img src="${esc(s)}" alt="${esc(pr.title)} — ${k + 1}" loading="lazy"></button>`).join('')}</div>`;
+    const shot = (src, k, cls, style = '') => `<button type="button" class="${cls}" data-shot="${k}"${style ? ` style="${style}"` : ''} aria-label="${esc(pr.title)} — ${k + 1}">${phone ? '<i class="pj__punch"></i>' : ''}<img ${window.photoAttrs(src, 'full')} alt="${esc(pr.title)} — ${k + 1}" loading="lazy"></button>`;
+    if (framed) return `<div class="pj__phones">${imgs.map((s, k) => `<button type="button" class="pj__shotp" data-shot="${k}" aria-label="${esc(pr.title)} — ${k + 1}"><img ${window.photoAttrs(s, 'full')} alt="${esc(pr.title)} — ${k + 1}" loading="lazy"></button>`).join('')}</div>`;
     if (phone) return `<div class="pj__phones">${imgs.map((s, k) => shot(s, k, 'pj__phone')).join('')}</div>`;
     const sp = spans(imgs.length);
     return `<div class="pj__grid">${imgs.map((s, k) => shot(s, k, 'pj__shot', `--span:${sp[k]}`)).join('')}</div>`;
